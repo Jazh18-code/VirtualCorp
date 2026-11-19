@@ -1,0 +1,79 @@
+Proves activitat 2 (delegacio 02) - 2026-11-19 20:32
+
+===== Plantilles =====
+tpl-debian-server: OK (snapshot base)
+tpl-debian-desktop: OK (snapshot base)
+
+===== Equips i clons enllaçats =====
+websrv: OK, clon enllaçat
+dbsrv: OK, clon enllaçat
+infosrv: OK, clon enllaçat
+printer0: OK, clon enllaçat
+printer1: OK, clon enllaçat
+printer2: OK, clon enllaçat
+printer3: OK, clon enllaçat
+expo1: OK, clon enllaçat
+expo2: OK, clon enllaçat
+expo3: OK, clon enllaçat
+expo4: OK, clon enllaçat
+conserge1: OK, clon enllaçat
+conserge2: OK, clon enllaçat
+pc-pl1: OK, clon enllaçat
+pc-pl2: OK, clon enllaçat
+pc-pl3: OK, clon enllaçat
+pc-direccio: OK, clon enllaçat
+
+===== Xarxes (NIC: tipus/xarxa interna) =====
+mikrotik0: nic1=nat/ nic2=intnet/rt0_1 nic3=intnet/dmz nic4=intnet/privada
+mikrotik1: nic1=intnet/rt0_1 nic2=intnet/rt0_1 nic3=intnet/rt1_2 nic4=intnet/pl0
+mikrotik2: nic1=intnet/rt1_2 nic2=intnet/rt1_2 nic3=intnet/rt2_3 nic4=intnet/pl1 nic5=intnet/pl2
+mikrotik3: nic1=intnet/rt2_3 nic2=intnet/rt2_3 nic3=intnet/pl3 nic4=intnet/pl3_direccio
+tpl-debian-desktop:
+tpl-debian-server:
+websrv: nic1=intnet/dmz
+dbsrv: nic1=intnet/privada
+infosrv: nic1=intnet/privada
+printer0: nic1=intnet/pl0
+printer1: nic1=intnet/pl1
+printer2: nic1=intnet/pl2
+printer3: nic1=intnet/pl3
+expo1: nic1=intnet/pl0
+expo2: nic1=intnet/pl0
+expo3: nic1=intnet/pl0
+expo4: nic1=intnet/pl0
+conserge1: nic1=intnet/pl0
+conserge2: nic1=intnet/pl0
+pc-pl1: nic1=intnet/pl1
+pc-pl2: nic1=intnet/pl2
+pc-pl3: nic1=intnet/pl3
+pc-direccio: nic1=intnet/pl3_direccio
+pve01: nic1=intnet/privada
+
+===== pve01 =====
+memory=6144
+cpus=4
+nested-hw-virt="on"
+pve01
+pve-manager/9.2.2/b9984c6d90a4bd80 (running kernel: 7.0.2-6-pve)
+
+vmbr0            UP             10.2.0.133/26 
+default via 10.2.0.129 dev vmbr0 proto kernel onlink 
+-- virtualitzacio anidada
+CPUs amb vmx/svm: 4 de 4
+crw-rw---- 1 root kvm 10, 232 Nov 19 20:28 /dev/kvm
+kvm_intel             507904  0
+kvm                  1441792  1 kvm_intel
+-- emmagatzematge
+Name             Type     Status     Total (KiB)      Used (KiB) Available (KiB)        %
+local             dir     active        27098068         4334044        21362168   15.99%
+local-lvm     lvmthin     active        22450176               0        22450176    0.00%
+-- claus ssh de root
+ssh-ed25519 vcorp_auditor@virtualcorp
+ssh-ed25519 vcorp_sysadmin@virtualcorp
+ssh-rsa root@pve01
+-- ping als routers i a internet
+ping 10.2.0.129: 3 packets transmitted, 3 received, 0% packet loss, time 2249ms
+ping 10.2.0.226: 3 packets transmitted, 3 received, 0% packet loss, time 2135ms
+ping 10.2.0.230: 3 packets transmitted, 3 received, 0% packet loss, time 2217ms
+ping 10.2.0.234: 3 packets transmitted, 3 received, 0% packet loss, time 2160ms
+ping 1.1.1.1: 3 packets transmitted, 3 received, 0% packet loss, time 2061ms

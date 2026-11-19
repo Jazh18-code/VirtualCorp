@@ -84,3 +84,55 @@ wait_ssh() {
     log_error "Timeout: SSH no disponible a ${ip}:${port} després de ${max_wait}s."
     return 1
 }
+
+# =========================================================
+# ACTIVITAT 2: plantilles i equips
+# =========================================================
+
+VM_EQUIPMENT_GROUP="${VM_EQUIPMENT_GROUP:-$VBOX_ROOT_GROUP/Equips}"
+ISO_DIR="${ISO_DIR:-${PROJECT_ROOT}/artifacts/images/iso}"
+
+# Descarrega un fitxer (ISO, .deb...) si no hi es i comprova el sha256
+# Us: descarregar <url> <fitxer> <sha256>
+descarregar() {
+    local url="$1"
+    local fitxer="$2"
+    local sha="$3"
+
+    mkdir -p "$(dirname "$fitxer")"
+
+    if [ ! -f "$fitxer" ]; then
+        log_info "Descarregant $url"
+        curl -fL "$url" -o "$fitxer" || { rm -f "$fitxer"; return 1; }
+    fi
+
+    log_info "Comprovant el sha256 de $(basename "$fitxer")"
+    if ! echo "$sha  $fitxer" | sha256sum -c --quiet; then
+        log_err "El sha256 no coincideix, esborro el fitxer"
+        rm -f "$fitxer"
+        return 1
+    fi
+    log_ok "$(basename "$fitxer") correcta"
+}
+
+# Espera que una VM estigui apagada
+# Us: esperar_apagada <vm> <segons_maxim>
+esperar_apagada() {
+    local vm="$1"
+    local maxim="$2"
+    local temps=0
+
+    while [ "$temps" -lt "$maxim" ]; do
+        if "$VBOXMANAGE_BIN" showvminfo "$vm" --machinereadable | grep -q '^VMState="poweroff"'; then
+            return 0
+        fi
+        sleep 10
+        temps=$((temps + 10))
+    done
+    return 1
+}
+
+# Claus publiques que s'han d'autoritzar a totes les maquines (professor + meva)
+claus_autoritzades() {
+    cat "$AUDIT_PUB_KEY_FILE" "$SYSADMIN_PUB_KEY_FILE"
+}

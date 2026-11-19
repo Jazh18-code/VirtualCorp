@@ -1,4 +1,4 @@
-Proves delegacio 02 - 2026-10-29 13:14
+Proves delegacio 02 - 2026-11-19 19:11
 
 ===== mikrotik0 =====
                    uptime: 1m32s                      
@@ -10,19 +10,19 @@ Columns: ADDRESS, NETWORK, INTERFACE, VRF
 2   10.2.0.129/26  10.2.0.128  ether4     main
 3 D 10.0.2.15/24   10.0.2.0    ether1     main
 
-ping 10.2.0.225:     sent=3 received=3 packet-loss=0% min-rtt=68us avg-rtt=82us max-rtt=90us 
-ping 10.2.0.226:     sent=3 received=3 packet-loss=0% min-rtt=746us avg-rtt=1ms52us 
-ping 10.2.0.230:     sent=3 received=3 packet-loss=0% min-rtt=1ms162us avg-rtt=1ms182us 
-ping 10.2.0.234:     sent=3 received=3 packet-loss=0% min-rtt=1ms417us avg-rtt=1ms542us 
-ping 1.1.1.1:     sent=3 received=3 packet-loss=0% min-rtt=6ms117us avg-rtt=7ms142us 
-ping www.google.com:     sent=3 received=3 packet-loss=0% min-rtt=14ms308us avg-rtt=16ms35us 
+ping 10.2.0.225:     sent=3 received=3 packet-loss=0% min-rtt=61us avg-rtt=91us max-rtt=113us 
+ping 10.2.0.226:     sent=3 received=3 packet-loss=0% min-rtt=807us avg-rtt=824us 
+ping 10.2.0.230:     sent=3 received=3 packet-loss=0% min-rtt=526us avg-rtt=1ms263us 
+ping 10.2.0.234:     sent=3 received=3 packet-loss=0% min-rtt=504us avg-rtt=741us 
+ping 1.1.1.1:     sent=3 received=3 packet-loss=0% min-rtt=42ms72us avg-rtt=57ms638us 
+ping www.google.com:     sent=3 received=3 packet-loss=0% min-rtt=31ms488us avg-rtt=51ms605us 
 Flags: E - EXPIRED; X - DISABLED
 Columns: NAME, GROUP, LAST-LOGGED-IN, INACTIVITY-POLICY
 #    NAME      GROUP  LAST-LOGGED-IN       INACTIVITY-POLICY
 ;;; system default user
-0 EX admin     full   2026-10-29 13:10:44  none             
+0 EX admin     full   2026-11-19 19:07:16  none             
 ;;; sysadmin user
-1    sysadmin  full   2026-10-29 13:14:46  none             
+1    sysadmin  full   2026-11-19 19:11:17  none             
 ;;; usuari del profe
 2    auditor   full                        none             
 
@@ -33,26 +33,26 @@ Columns: USER, KEY-TYPE, BITS, INFO
 
 
 ===== mikrotik1 =====
-                   uptime: 1m21s                      
+                   uptime: 1m26s                      
 Columns: ADDRESS, NETWORK, INTERFACE, VRF
 # ADDRESS        NETWORK     INTERFACE  VRF 
 0 10.2.0.226/30  10.2.0.224  ether2     main
 1 10.2.0.229/30  10.2.0.228  ether3     main
 2 10.2.0.1/25    10.2.0.0    ether4     main
 
-ping 10.2.0.225:     sent=3 received=3 packet-loss=0% min-rtt=672us avg-rtt=732us 
-ping 10.2.0.226:     sent=3 received=3 packet-loss=0% min-rtt=77us avg-rtt=81us max-rtt=84us 
-ping 10.2.0.230:     sent=3 received=3 packet-loss=0% min-rtt=248us avg-rtt=613us 
-ping 10.2.0.234:     sent=3 received=3 packet-loss=0% min-rtt=973us avg-rtt=1ms131us 
-ping 1.1.1.1:     sent=3 received=3 packet-loss=0% min-rtt=7ms45us avg-rtt=12ms165us 
-ping www.google.com:     sent=3 received=3 packet-loss=0% min-rtt=14ms924us avg-rtt=20ms971us 
+ping 10.2.0.225:     sent=3 received=3 packet-loss=0% min-rtt=518us avg-rtt=704us 
+ping 10.2.0.226:     sent=3 received=3 packet-loss=0% min-rtt=67us avg-rtt=85us max-rtt=111us 
+ping 10.2.0.230:     sent=3 received=3 packet-loss=0% min-rtt=446us avg-rtt=587us 
+ping 10.2.0.234:     sent=3 received=3 packet-loss=0% min-rtt=836us avg-rtt=1ms288us 
+ping 1.1.1.1:     sent=3 received=3 packet-loss=0% min-rtt=60ms650us avg-rtt=111ms138us 
+ping www.google.com:     sent=3 received=3 packet-loss=0% min-rtt=57ms258us avg-rtt=81ms559us 
 Flags: E - EXPIRED; X - DISABLED
 Columns: NAME, GROUP, LAST-LOGGED-IN, INACTIVITY-POLICY
 #    NAME      GROUP  LAST-LOGGED-IN       INACTIVITY-POLICY
 ;;; system default user
-0 EX admin     full   2026-10-29 13:11:26  none             
+0 EX admin     full   2026-11-19 19:07:58  none             
 ;;; sysadmin user
-1    sysadmin  full   2026-10-29 13:15:02  none             
+1    sysadmin  full   2026-11-19 19:11:38  none             
 ;;; usuari del profe
 2    auditor   full                        none             
 
@@ -63,7 +63,7 @@ Columns: USER, KEY-TYPE, BITS, INFO
 
 
 ===== mikrotik2 =====
-                   uptime: 1m12s                      
+                   uptime: 1m17s                      
 Columns: ADDRESS, NETWORK, INTERFACE, VRF
 # ADDRESS        NETWORK     INTERFACE  VRF 
 0 10.2.0.230/30  10.2.0.228  ether2     main
@@ -71,19 +71,19 @@ Columns: ADDRESS, NETWORK, INTERFACE, VRF
 2 10.2.1.1/24    10.2.1.0    ether4     main
 3 10.2.2.1/24    10.2.2.0    ether5     main
 
-ping 10.2.0.225:     sent=3 received=3 packet-loss=0% min-rtt=711us avg-rtt=1ms90us 
-ping 10.2.0.226:     sent=3 received=3 packet-loss=0% min-rtt=71us avg-rtt=483us max-rtt=767us 
-ping 10.2.0.230:     sent=3 received=3 packet-loss=0% min-rtt=50us avg-rtt=67us max-rtt=80us 
-ping 10.2.0.234:     sent=3 received=3 packet-loss=0% min-rtt=504us avg-rtt=680us 
-ping 1.1.1.1:     sent=3 received=3 packet-loss=0% min-rtt=8ms599us avg-rtt=10ms59us 
-ping www.google.com:     sent=3 received=3 packet-loss=0% min-rtt=17ms149us avg-rtt=17ms345us 
+ping 10.2.0.225:     sent=3 received=3 packet-loss=0% min-rtt=736us avg-rtt=837us 
+ping 10.2.0.226:     sent=3 received=3 packet-loss=0% min-rtt=101us avg-rtt=304us 
+ping 10.2.0.230:     sent=3 received=3 packet-loss=0% min-rtt=25us avg-rtt=43us max-rtt=54us 
+ping 10.2.0.234:     sent=3 received=3 packet-loss=0% min-rtt=220us avg-rtt=363us 
+ping 1.1.1.1:     sent=3 received=3 packet-loss=0% min-rtt=16ms820us avg-rtt=28ms957us 
+ping www.google.com:     sent=3 received=3 packet-loss=0% min-rtt=17ms563us avg-rtt=19ms943us 
 Flags: E - EXPIRED; X - DISABLED
 Columns: NAME, GROUP, LAST-LOGGED-IN, INACTIVITY-POLICY
 #    NAME      GROUP  LAST-LOGGED-IN       INACTIVITY-POLICY
 ;;; system default user
-0 EX admin     full   2026-10-29 13:12:09  none             
+0 EX admin     full   2026-11-19 19:08:40  none             
 ;;; sysadmin user
-1    sysadmin  full   2026-10-29 13:15:18  none             
+1    sysadmin  full   2026-11-19 19:11:54  none             
 ;;; usuari del profe
 2    auditor   full                        none             
 
@@ -94,26 +94,26 @@ Columns: USER, KEY-TYPE, BITS, INFO
 
 
 ===== mikrotik3 =====
-                   uptime: 1m3s                       
+                   uptime: 1m8s                       
 Columns: ADDRESS, NETWORK, INTERFACE, VRF
 # ADDRESS        NETWORK     INTERFACE  VRF 
 0 10.2.0.234/30  10.2.0.232  ether2     main
 1 10.2.3.1/25    10.2.3.0    ether3     main
 2 10.2.3.129/25  10.2.3.128  ether4     main
 
-ping 10.2.0.225:     sent=3 received=3 packet-loss=0% min-rtt=1ms487us avg-rtt=1ms827us 
-ping 10.2.0.226:     sent=3 received=3 packet-loss=0% min-rtt=699us avg-rtt=1ms19us 
-ping 10.2.0.230:     sent=3 received=3 packet-loss=0% min-rtt=352us avg-rtt=617us 
-ping 10.2.0.234:     sent=3 received=3 packet-loss=0% min-rtt=80us avg-rtt=105us max-rtt=138us 
-ping 1.1.1.1:     sent=3 received=3 packet-loss=0% min-rtt=9ms366us avg-rtt=9ms663us 
-ping www.google.com:     sent=3 received=3 packet-loss=0% min-rtt=17ms216us avg-rtt=24ms871us 
+ping 10.2.0.225:     sent=3 received=3 packet-loss=0% min-rtt=1ms417us avg-rtt=2ms59us 
+ping 10.2.0.226:     sent=3 received=3 packet-loss=0% min-rtt=618us avg-rtt=1ms317us 
+ping 10.2.0.230:     sent=3 received=3 packet-loss=0% min-rtt=102us avg-rtt=454us 
+ping 10.2.0.234:     sent=3 received=3 packet-loss=0% min-rtt=23us avg-rtt=61us max-rtt=82us 
+ping 1.1.1.1:     sent=3 received=3 packet-loss=0% min-rtt=20ms842us avg-rtt=219ms 
+ping www.google.com:     sent=3 received=3 packet-loss=0% min-rtt=24ms60us avg-rtt=78ms389us 
 Flags: E - EXPIRED; X - DISABLED
 Columns: NAME, GROUP, LAST-LOGGED-IN, INACTIVITY-POLICY
 #    NAME      GROUP  LAST-LOGGED-IN       INACTIVITY-POLICY
 ;;; system default user
-0 EX admin     full   2026-10-29 13:12:51  none             
+0 EX admin     full   2026-11-19 19:09:22  none             
 ;;; sysadmin user
-1    sysadmin  full   2026-10-29 13:15:34  none             
+1    sysadmin  full   2026-11-19 19:12:10  none             
 ;;; usuari del profe
 2    auditor   full                        none             
 

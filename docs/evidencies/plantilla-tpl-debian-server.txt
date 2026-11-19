@@ -1,0 +1,30 @@
+Plantilla tpl-debian-server - 2026-11-19 19:38
+
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+
+--- usuari i sudo
+uid=1000(sysadmin) gid=1000(sysadmin) groups=1000(sysadmin),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),100(users),101(netdev),103(bluetooth)
+sudo sense contrasenya: OK
+
+--- claus autoritzades a sysadmin
+ssh-ed25519 vcorp_auditor@virtualcorp
+ssh-ed25519 vcorp_sysadmin@virtualcorp
+
+--- xarxa (DHCP)
+iface lo inet loopback
+allow-hotplug enp0s3
+iface enp0s3 inet dhcp
+allow-hotplug enp0s8
+iface enp0s8 inet dhcp
+lo               UNKNOWN        127.0.0.1/8 
+enp0s3           UP             10.0.2.15/24 
+
+--- paquets
+instal·lat: openssh-server
+instal·lat: sudo
+no instal·lat: firefox-esr
+no instal·lat: libreoffice-core
+
+--- espai
+/dev/sda1       7.4G 1023M  6.0G  15% /
+paquets: 251

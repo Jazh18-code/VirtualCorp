@@ -27,3 +27,13 @@ Host mikrotik*
     StrictHostKeyChecking no
     UserKnownHostsFile /dev/null
     LogLevel ERROR
+
+# pve01 (Proxmox): IP fixa a la zona privada, entro com a root saltant pel mikrotik0
+Host pve01
+    HostName 10.2.0.133
+    ProxyJump mikrotik0
+    User root
+    IdentityFile ~/.ssh/vcorp_sysadmin
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null
+    LogLevel ERROR

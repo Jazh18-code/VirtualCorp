@@ -1,0 +1,29 @@
+# Respostes per a la instal·lacio desatesa de Proxmox VE (pve01)
+# El deploy_pve.sh hi posa la contrasenya i les claus (les marques en majuscules) abans de fer-lo servir
+
+[global]
+keyboard = "es"
+country = "es"
+fqdn = "pve01.virtualcorp.local"
+mailto = "sysadmin@virtualcorp.local"
+timezone = "Europe/Madrid"
+root-password = "__CONTRASENYA__"
+# acces administratiu: la clau del professor i la meva per a root
+root-ssh-keys = [
+__CLAUS_SSH__
+]
+reboot-on-error = false
+
+# IP fixa a la zona privada (10.2.0.128/26), gateway = mikrotik0
+[network]
+source = "from-answer"
+cidr = "10.2.0.133/26"
+dns = "10.2.0.129"
+gateway = "10.2.0.129"
+# pve01 nomes te una targeta, agafo la que hi hagi
+filter.ID_NET_NAME_MAC = "*"
+
+# ext4 (amb LVM-thin per a les VMs), sense ZFS
+[disk-setup]
+filesystem = "ext4"
+disk-list = ["sda"]

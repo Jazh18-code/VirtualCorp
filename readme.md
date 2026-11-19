@@ -2,7 +2,7 @@
 
 VirtualCorp is a virtual networking lab for designing and deploying a branch office network. It uses MikroTik RouterOS CHR virtual machines on VirtualBox and automates their setup with shell scripts and Make.
 
-> Delegació 02 (Jhoan A.Z.): la meva documentació està a [docs/delegacio02.md](docs/delegacio02.md)
+> Delegació 02 (Jhoan A.Z.): la meva documentació està a [docs/delegacio02.md](docs/delegacio02.md) (routers) i [docs/activitat2-equips.md](docs/activitat2-equips.md) (plantilles i equips). Disseny de xarxa: [docs/disseny-xarxa-delegacio02.pdf](docs/disseny-xarxa-delegacio02.pdf)
 
 Read the [full project statement](docs/statement.html) for the scenario, requirements, and detailed assignment.
 

@@ -30,12 +30,12 @@ Al repositori els routers es diuen `mikrotik0` a `mikrotik3`, que són el router
 
 | Router | ether1 | ether2 | ether3 | ether4 | ether5 |
 |---|---|---|---|---|---|
-| mikrotik0 | Internet (NAT de VirtualBox, 10.0.2.15) | r0-r1 10.2.0.225/30 | dmz 10.2.0.193/27 | privada 10.2.0.129/26 | |
-| mikrotik1 | no s'utilitza | r0-r1 10.2.0.226/30 | r1-r2 10.2.0.229/30 | pl0 10.2.0.1/25 | |
-| mikrotik2 | no s'utilitza | r1-r2 10.2.0.230/30 | r2-r3 10.2.0.233/30 | pl1 10.2.1.1/24 | pl2 10.2.2.1/24 |
-| mikrotik3 | no s'utilitza | r2-r3 10.2.0.234/30 | pl3 10.2.3.1/25 | pl3-direccio 10.2.3.129/25 | |
+| mikrotik0 | Internet (NAT de VirtualBox, 10.0.2.15) | rt0_1 10.2.0.225/30 | dmz 10.2.0.193/27 | privada 10.2.0.129/26 | |
+| mikrotik1 | no s'utilitza | rt0_1 10.2.0.226/30 | rt1_2 10.2.0.229/30 | pl0 10.2.0.1/25 | |
+| mikrotik2 | no s'utilitza | rt1_2 10.2.0.230/30 | rt2_3 10.2.0.233/30 | pl1 10.2.1.1/24 | pl2 10.2.2.1/24 |
+| mikrotik3 | no s'utilitza | rt2_3 10.2.0.234/30 | pl3 10.2.3.1/25 | pl3_direccio 10.2.3.129/25 | |
 
-Els noms (r0-r1, dmz, pl0...) són les xarxes internes de VirtualBox, que fan de "cable" entre les màquines.
+Els noms (rt0_1, dmz, pl0...) són les xarxes internes de VirtualBox, que fan de "cable" entre les màquines. A l'activitat 2 els he canviat als noms de l'enunciat (abans eren r0-r1, r1-r2, r2-r3 i pl3-direccio).
 
 ### Esquema
 
