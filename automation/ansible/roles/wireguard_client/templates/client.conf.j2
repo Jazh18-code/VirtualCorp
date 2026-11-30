@@ -1,0 +1,10 @@
+# Client WireGuard de VirtualCorp - delegacio 02. NO pujar a git
+[Interface]
+PrivateKey = {{ wg_client_key.content | b64decode | trim }}
+Address = {{ wg_client_address }}
+
+[Peer]
+PublicKey = {{ hostvars[wg_server_host]['wg_server_public_key'] }}
+Endpoint = {{ wg_endpoint_host }}:{{ wg_port }}
+AllowedIPs = {{ ([wg_tunnel_network] + wg_allowed_networks) | join(', ') }}
+PersistentKeepalive = 25

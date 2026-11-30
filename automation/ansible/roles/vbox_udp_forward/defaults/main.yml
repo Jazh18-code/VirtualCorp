@@ -1,0 +1,6 @@
+vboxmanage_bin: VBoxManage
+vm_name: mikrotik0
+forward_name: wireguard
+forward_host_ip: 127.0.0.1
+forward_host_port: 51820
+forward_guest_port: 51820

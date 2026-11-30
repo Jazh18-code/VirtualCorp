@@ -1,0 +1,44 @@
+---
+# VPN WireGuard: claus del client -> servidor a mikrotik0 -> fitxer del client
+
+- name: Engegar els routers
+  ansible.builtin.import_playbook: start_routers.yml
+
+- name: Preparar el node de control
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Generar o llegir les claus del client
+      ansible.builtin.include_role:
+        name: wireguard_client
+
+    - name: Reenviar el port UDP de WireGuard cap a mikrotik0
+      ansible.builtin.include_role:
+        name: vbox_udp_forward
+      vars:
+        vboxmanage_bin: "{{ hostvars['localhost']['vboxmanage_bin'] }}"
+        vm_name: "{{ wg_server_host }}"
+        forward_host_ip: "{{ wg_endpoint_host }}"
+        forward_host_port: "{{ wg_port }}"
+        forward_guest_port: "{{ wg_port }}"
+
+    - name: Esperar que el ssh de mikrotik0 respongui
+      ansible.builtin.wait_for:
+        host: "{{ hostvars[wg_server_host]['ansible_host'] }}"
+        port: "{{ hostvars[wg_server_host]['ansible_port'] }}"
+        timeout: 120
+
+- name: Configurar el servidor WireGuard
+  hosts: mikrotik0
+  gather_facts: false
+  roles:
+    - wireguard_server
+
+- name: Escriure el fitxer del client
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Generar el fitxer de configuracio del client
+      ansible.builtin.include_role:
+        name: wireguard_client
+        tasks_from: fitxer

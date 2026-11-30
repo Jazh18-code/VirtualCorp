@@ -1,0 +1,341 @@
+### 1a execucio: configure_wireguard.yml
+
+PLAY [Iniciar els routers de VirtualCorp] **************************************
+
+TASK [Aplicar el rol d'inici a cada router] ************************************
+included: start_vm for localhost => (item=mikrotik0)
+included: start_vm for localhost => (item=mikrotik1)
+included: start_vm for localhost => (item=mikrotik2)
+included: start_vm for localhost => (item=mikrotik3)
+
+TASK [start_vm : Comprovar que s'ha indicat la màquina virtual] ****************
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [start_vm : Consultar l'estat de la màquina virtual] **********************
+ok: [localhost]
+
+TASK [start_vm : Iniciar la màquina si no està en execució] ********************
+skipping: [localhost]
+
+TASK [start_vm : Comprovar que s'ha indicat la màquina virtual] ****************
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [start_vm : Consultar l'estat de la màquina virtual] **********************
+ok: [localhost]
+
+TASK [start_vm : Iniciar la màquina si no està en execució] ********************
+skipping: [localhost]
+
+TASK [start_vm : Comprovar que s'ha indicat la màquina virtual] ****************
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [start_vm : Consultar l'estat de la màquina virtual] **********************
+ok: [localhost]
+
+TASK [start_vm : Iniciar la màquina si no està en execució] ********************
+skipping: [localhost]
+
+TASK [start_vm : Comprovar que s'ha indicat la màquina virtual] ****************
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [start_vm : Consultar l'estat de la màquina virtual] **********************
+ok: [localhost]
+
+TASK [start_vm : Iniciar la màquina si no està en execució] ********************
+skipping: [localhost]
+
+PLAY [Preparar el node de control] *********************************************
+
+TASK [Generar o llegir les claus del client] ***********************************
+included: wireguard_client for localhost
+
+TASK [wireguard_client : Crear el directori local de la VPN (fora de git)] *****
+ok: [localhost]
+
+TASK [wireguard_client : Generar la clau privada del client] *******************
+ok: [localhost]
+
+TASK [wireguard_client : Calcular la clau publica del client] ******************
+ok: [localhost]
+
+TASK [wireguard_client : Guardar la clau publica del client per al servidor] ***
+ok: [localhost]
+
+TASK [Reenviar el port UDP de WireGuard cap a mikrotik0] ***********************
+included: vbox_udp_forward for localhost
+
+TASK [vbox_udp_forward : Consultar les regles de reenviament de la VM] *********
+ok: [localhost]
+
+TASK [vbox_udp_forward : Preparar la regla que volem] **************************
+ok: [localhost]
+
+TASK [vbox_udp_forward : Esborrar la regla antiga si es diferent] **************
+skipping: [localhost]
+
+TASK [vbox_udp_forward : Crear la regla de reenviament UDP] ********************
+skipping: [localhost]
+
+TASK [Esperar que el ssh de mikrotik0 respongui] *******************************
+ok: [localhost]
+
+PLAY [Configurar el servidor WireGuard] ****************************************
+
+TASK [wireguard_server : Mirar si existeix la interficie WireGuard] ************
+[WARNING]: ansible-pylibssh not installed, falling back to paramiko
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: The paramiko connection plugin is deprecated. This feature will be removed from ansible-core version 2.21.
+ok: [mikrotik0]
+
+TASK [wireguard_server : Crear la interficie WireGuard] ************************
+changed: [mikrotik0]
+
+TASK [wireguard_server : Llegir la clau publica del servidor] ******************
+ok: [mikrotik0]
+
+TASK [wireguard_server : Guardar la clau publica del servidor per al fitxer del client] ***
+ok: [mikrotik0]
+
+TASK [wireguard_server : Mirar si la interficie ja te l'adreça del tunel] ******
+ok: [mikrotik0]
+
+TASK [wireguard_server : Posar l'adreça del tunel] *****************************
+changed: [mikrotik0]
+
+TASK [wireguard_server : Mirar si existeix el peer del client] *****************
+ok: [mikrotik0]
+
+TASK [wireguard_server : Crear el peer del client] *****************************
+changed: [mikrotik0]
+
+TASK [wireguard_server : Llegir la clau publica que te el peer] ****************
+ok: [mikrotik0]
+
+TASK [wireguard_server : Actualitzar la clau del peer si ha canviat] ***********
+skipping: [mikrotik0]
+
+TASK [wireguard_server : Mirar si existeix la regla d'entrada de la VPN] *******
+ok: [mikrotik0]
+
+TASK [wireguard_server : Obrir el port UDP de WireGuard a la cadena input] *****
+changed: [mikrotik0]
+
+TASK [wireguard_server : Mirar quines xarxes autoritzades ja hi son] ***********
+ok: [mikrotik0] => (item=10.2.0.128/26)
+ok: [mikrotik0] => (item=10.2.0.192/27)
+ok: [mikrotik0] => (item=10.2.0.224/28)
+
+TASK [wireguard_server : Afegir les xarxes que falten a la llista] *************
+changed: [mikrotik0] => (item=10.2.0.128/26)
+changed: [mikrotik0] => (item=10.2.0.192/27)
+changed: [mikrotik0] => (item=10.2.0.224/28)
+
+TASK [wireguard_server : Mirar quines regles forward de la VPN ja hi son] ******
+ok: [mikrotik0] => (item=vcorp-vpn-established)
+ok: [mikrotik0] => (item=vcorp-vpn-permetre)
+ok: [mikrotik0] => (item=vcorp-vpn-denegar)
+
+TASK [wireguard_server : Afegir les regles forward que falten] *****************
+changed: [mikrotik0] => (item=vcorp-vpn-established)
+changed: [mikrotik0] => (item=vcorp-vpn-permetre)
+changed: [mikrotik0] => (item=vcorp-vpn-denegar)
+
+PLAY [Escriure el fitxer del client] *******************************************
+
+TASK [Generar el fitxer de configuracio del client] ****************************
+included: wireguard_client for localhost
+
+TASK [wireguard_client : Llegir la clau privada del client] ********************
+ok: [localhost]
+
+TASK [wireguard_client : Escriure el fitxer del client] ************************
+changed: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=24   changed=1    unreachable=0    failed=0    skipped=6    rescued=0    ignored=0   
+mikrotik0                  : ok=15   changed=6    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+
+
+### 2a execucio: configure_wireguard.yml (no ha de crear res)
+
+PLAY [Iniciar els routers de VirtualCorp] **************************************
+
+TASK [Aplicar el rol d'inici a cada router] ************************************
+included: start_vm for localhost => (item=mikrotik0)
+included: start_vm for localhost => (item=mikrotik1)
+included: start_vm for localhost => (item=mikrotik2)
+included: start_vm for localhost => (item=mikrotik3)
+
+TASK [start_vm : Comprovar que s'ha indicat la màquina virtual] ****************
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [start_vm : Consultar l'estat de la màquina virtual] **********************
+ok: [localhost]
+
+TASK [start_vm : Iniciar la màquina si no està en execució] ********************
+skipping: [localhost]
+
+TASK [start_vm : Comprovar que s'ha indicat la màquina virtual] ****************
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [start_vm : Consultar l'estat de la màquina virtual] **********************
+ok: [localhost]
+
+TASK [start_vm : Iniciar la màquina si no està en execució] ********************
+skipping: [localhost]
+
+TASK [start_vm : Comprovar que s'ha indicat la màquina virtual] ****************
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [start_vm : Consultar l'estat de la màquina virtual] **********************
+ok: [localhost]
+
+TASK [start_vm : Iniciar la màquina si no està en execució] ********************
+skipping: [localhost]
+
+TASK [start_vm : Comprovar que s'ha indicat la màquina virtual] ****************
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [start_vm : Consultar l'estat de la màquina virtual] **********************
+ok: [localhost]
+
+TASK [start_vm : Iniciar la màquina si no està en execució] ********************
+skipping: [localhost]
+
+PLAY [Preparar el node de control] *********************************************
+
+TASK [Generar o llegir les claus del client] ***********************************
+included: wireguard_client for localhost
+
+TASK [wireguard_client : Crear el directori local de la VPN (fora de git)] *****
+ok: [localhost]
+
+TASK [wireguard_client : Generar la clau privada del client] *******************
+ok: [localhost]
+
+TASK [wireguard_client : Calcular la clau publica del client] ******************
+ok: [localhost]
+
+TASK [wireguard_client : Guardar la clau publica del client per al servidor] ***
+ok: [localhost]
+
+TASK [Reenviar el port UDP de WireGuard cap a mikrotik0] ***********************
+included: vbox_udp_forward for localhost
+
+TASK [vbox_udp_forward : Consultar les regles de reenviament de la VM] *********
+ok: [localhost]
+
+TASK [vbox_udp_forward : Preparar la regla que volem] **************************
+ok: [localhost]
+
+TASK [vbox_udp_forward : Esborrar la regla antiga si es diferent] **************
+skipping: [localhost]
+
+TASK [vbox_udp_forward : Crear la regla de reenviament UDP] ********************
+skipping: [localhost]
+
+TASK [Esperar que el ssh de mikrotik0 respongui] *******************************
+ok: [localhost]
+
+PLAY [Configurar el servidor WireGuard] ****************************************
+
+TASK [wireguard_server : Mirar si existeix la interficie WireGuard] ************
+[WARNING]: ansible-pylibssh not installed, falling back to paramiko
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: The paramiko connection plugin is deprecated. This feature will be removed from ansible-core version 2.21.
+ok: [mikrotik0]
+
+TASK [wireguard_server : Crear la interficie WireGuard] ************************
+skipping: [mikrotik0]
+
+TASK [wireguard_server : Llegir la clau publica del servidor] ******************
+ok: [mikrotik0]
+
+TASK [wireguard_server : Guardar la clau publica del servidor per al fitxer del client] ***
+ok: [mikrotik0]
+
+TASK [wireguard_server : Mirar si la interficie ja te l'adreça del tunel] ******
+ok: [mikrotik0]
+
+TASK [wireguard_server : Posar l'adreça del tunel] *****************************
+skipping: [mikrotik0]
+
+TASK [wireguard_server : Mirar si existeix el peer del client] *****************
+ok: [mikrotik0]
+
+TASK [wireguard_server : Crear el peer del client] *****************************
+skipping: [mikrotik0]
+
+TASK [wireguard_server : Llegir la clau publica que te el peer] ****************
+ok: [mikrotik0]
+
+TASK [wireguard_server : Actualitzar la clau del peer si ha canviat] ***********
+skipping: [mikrotik0]
+
+TASK [wireguard_server : Mirar si existeix la regla d'entrada de la VPN] *******
+ok: [mikrotik0]
+
+TASK [wireguard_server : Obrir el port UDP de WireGuard a la cadena input] *****
+skipping: [mikrotik0]
+
+TASK [wireguard_server : Mirar quines xarxes autoritzades ja hi son] ***********
+ok: [mikrotik0] => (item=10.2.0.128/26)
+ok: [mikrotik0] => (item=10.2.0.192/27)
+ok: [mikrotik0] => (item=10.2.0.224/28)
+
+TASK [wireguard_server : Afegir les xarxes que falten a la llista] *************
+skipping: [mikrotik0] => (item=10.2.0.128/26) 
+skipping: [mikrotik0] => (item=10.2.0.192/27) 
+skipping: [mikrotik0] => (item=10.2.0.224/28) 
+skipping: [mikrotik0]
+
+TASK [wireguard_server : Mirar quines regles forward de la VPN ja hi son] ******
+ok: [mikrotik0] => (item=vcorp-vpn-established)
+ok: [mikrotik0] => (item=vcorp-vpn-permetre)
+ok: [mikrotik0] => (item=vcorp-vpn-denegar)
+
+TASK [wireguard_server : Afegir les regles forward que falten] *****************
+skipping: [mikrotik0] => (item=vcorp-vpn-established) 
+skipping: [mikrotik0] => (item=vcorp-vpn-permetre) 
+skipping: [mikrotik0] => (item=vcorp-vpn-denegar) 
+skipping: [mikrotik0]
+
+PLAY [Escriure el fitxer del client] *******************************************
+
+TASK [Generar el fitxer de configuracio del client] ****************************
+included: wireguard_client for localhost
+
+TASK [wireguard_client : Llegir la clau privada del client] ********************
+ok: [localhost]
+
+TASK [wireguard_client : Escriure el fitxer del client] ************************
+ok: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=24   changed=0    unreachable=0    failed=0    skipped=6    rescued=0    ignored=0   
+mikrotik0                  : ok=9    changed=0    unreachable=0    failed=0    skipped=7    rescued=0    ignored=0   
+

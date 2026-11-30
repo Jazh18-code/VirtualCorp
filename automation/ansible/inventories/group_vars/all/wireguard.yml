@@ -1,0 +1,27 @@
+# Variables de la VPN WireGuard (delegacio 02). Aqui no hi ha cap secret:
+# les claus privades es guarden a artifacts/vpn, que no va a git.
+
+wg_server_host: mikrotik0
+wg_interface: wg-vcorp
+wg_port: 51820
+
+# xarxa del tunel: 10.xx.10.0/24 (no es solapa amb cap xarxa de la delegacio)
+wg_tunnel_network: 10.2.10.0/24
+wg_server_address: 10.2.10.1/24
+
+# client (el meu PC)
+wg_client_name: client1
+wg_client_address: 10.2.10.2/32
+wg_client_conf_name: vcorp02   # nom del fitxer i de la interficie al client (max 15 lletres)
+
+# el client esta al mateix PC: VirtualBox escolta a 127.0.0.1 i ho passa a mikrotik0
+wg_endpoint_host: 127.0.0.1
+
+# xarxes on pot arribar el client (acces d'administracio)
+wg_allowed_networks:
+  - 10.2.0.128/26   # zona privada (CPD: pve01, dbsrv, infosrv)
+  - 10.2.0.192/27   # DMZ (websrv)
+  - 10.2.0.224/28   # enllaços entre routers (per administrar-los)
+
+# directori local per a les claus i el fitxer del client (ignorat per git)
+wg_vpn_dir: "{{ inventory_dir }}/../../../artifacts/vpn"

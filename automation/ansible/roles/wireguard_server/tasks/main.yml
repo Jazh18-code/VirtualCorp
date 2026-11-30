@@ -1,0 +1,131 @@
+---
+# Servidor WireGuard a mikrotik0 (RouterOS per network_cli)
+# A cada pas primer miro si ja existeix, per no crear res repetit si torno a executar el playbook
+
+# 1. Interficie WireGuard. RouterOS genera ell la clau privada del servidor
+- name: Mirar si existeix la interficie WireGuard
+  community.routeros.command:
+    commands:
+      - /interface wireguard print count-only where name="{{ wg_interface }}"
+  register: wg_if
+  changed_when: false
+
+- name: Crear la interficie WireGuard
+  community.routeros.command:
+    commands:
+      - /interface wireguard add name="{{ wg_interface }}" listen-port={{ wg_port }} comment="vcorp-vpn"
+  when: wg_if.stdout[0] | int == 0
+  changed_when: true
+
+- name: Llegir la clau publica del servidor
+  community.routeros.command:
+    commands:
+      - :put [/interface wireguard get [find name="{{ wg_interface }}"] public-key]
+  register: wg_pub
+  changed_when: false
+
+- name: Guardar la clau publica del servidor per al fitxer del client
+  ansible.builtin.set_fact:
+    wg_server_public_key: "{{ wg_pub.stdout[0] | trim }}"
+
+# 2. Adreça del servidor al tunel
+- name: Mirar si la interficie ja te l'adreça del tunel
+  community.routeros.command:
+    commands:
+      - /ip address print count-only where address="{{ wg_server_address }}" and interface="{{ wg_interface }}"
+  register: wg_addr
+  changed_when: false
+
+- name: Posar l'adreça del tunel
+  community.routeros.command:
+    commands:
+      - /ip address add address={{ wg_server_address }} interface="{{ wg_interface }}" comment="vcorp-vpn"
+  when: wg_addr.stdout[0] | int == 0
+  changed_when: true
+
+# 3. Peer del client: la seva clau publica i la seva adreça al tunel
+- name: Mirar si existeix el peer del client
+  community.routeros.command:
+    commands:
+      - /interface wireguard peers print count-only where comment="vcorp-{{ wg_client_name }}"
+  register: wg_peer
+  changed_when: false
+
+- name: Crear el peer del client
+  community.routeros.command:
+    commands:
+      - /interface wireguard peers add interface="{{ wg_interface }}" public-key="{{ hostvars['localhost']['wg_client_public_key'] }}" allowed-address={{ wg_client_address }} comment="vcorp-{{ wg_client_name }}"
+  when: wg_peer.stdout[0] | int == 0
+  changed_when: true
+
+# si s'ha tornat a generar la clau del client, actualitzo la del peer
+- name: Llegir la clau publica que te el peer
+  community.routeros.command:
+    commands:
+      - :put [/interface wireguard peers get [find comment="vcorp-{{ wg_client_name }}"] public-key]
+  register: wg_peer_key
+  changed_when: false
+
+- name: Actualitzar la clau del peer si ha canviat
+  community.routeros.command:
+    commands:
+      - /interface wireguard peers set [find comment="vcorp-{{ wg_client_name }}"] public-key="{{ hostvars['localhost']['wg_client_public_key'] }}"
+  when: wg_peer_key.stdout[0] | trim != hostvars['localhost']['wg_client_public_key']
+  changed_when: true
+
+# 4. Tallafoc input: obrir el port UDP per ether1 (NAT de VirtualBox),
+#    al principi de la cadena perque vagi abans de qualsevol regla que descarti
+- name: Mirar si existeix la regla d'entrada de la VPN
+  community.routeros.command:
+    commands:
+      - /ip firewall filter print count-only where comment="vcorp-vpn-input"
+  register: wg_input
+  changed_when: false
+
+- name: Obrir el port UDP de WireGuard a la cadena input
+  community.routeros.command:
+    commands:
+      - /ip firewall filter add chain=input in-interface=ether1 protocol=udp dst-port={{ wg_port }} action=accept comment="vcorp-vpn-input" place-before=[:pick [/ip firewall filter find chain=input] 0]
+  when: wg_input.stdout[0] | int == 0
+  changed_when: true
+
+# 5. Llista de xarxes on pot arribar el client
+- name: Mirar quines xarxes autoritzades ja hi son
+  community.routeros.command:
+    commands:
+      - /ip firewall address-list print count-only where list="vpn_autoritzades" and address="{{ item }}"
+  loop: "{{ wg_allowed_networks }}"
+  register: wg_llista
+  changed_when: false
+
+- name: Afegir les xarxes que falten a la llista
+  community.routeros.command:
+    commands:
+      - /ip firewall address-list add list="vpn_autoritzades" address={{ item.item }} comment="vcorp-vpn"
+  loop: "{{ wg_llista.results }}"
+  loop_control:
+    label: "{{ item.item }}"
+  when: item.stdout[0] | int == 0
+  changed_when: true
+
+# 6. Cadena forward: el client nomes pot anar a les xarxes autoritzades.
+#    Les respostes (established) passen. L'ordre de la llista es l'ordre de les regles
+- name: Mirar quines regles forward de la VPN ja hi son
+  community.routeros.command:
+    commands:
+      - /ip firewall filter print count-only where comment="{{ item.comment }}"
+  loop: "{{ wg_regles_forward }}"
+  loop_control:
+    label: "{{ item.comment }}"
+  register: wg_forward
+  changed_when: false
+
+- name: Afegir les regles forward que falten
+  community.routeros.command:
+    commands:
+      - /ip firewall filter add {{ item.item.regla }} comment="{{ item.item.comment }}"
+  loop: "{{ wg_forward.results }}"
+  loop_control:
+    label: "{{ item.item.comment }}"
+  when: item.stdout[0] | int == 0
+  changed_when: true

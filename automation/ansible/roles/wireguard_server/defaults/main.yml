@@ -1,0 +1,11 @@
+# Regles forward de la VPN, en aquest ordre:
+#  1. deixar passar les respostes de connexions ja obertes
+#  2. el tunel pot anar a les xarxes de la llista vpn_autoritzades
+#  3. la resta de trafic que ve del tunel es descarta (plantes i direccio)
+wg_regles_forward:
+  - comment: vcorp-vpn-established
+    regla: chain=forward connection-state=established,related action=accept
+  - comment: vcorp-vpn-permetre
+    regla: chain=forward src-address={{ wg_tunnel_network }} dst-address-list=vpn_autoritzades action=accept
+  - comment: vcorp-vpn-denegar
+    regla: chain=forward src-address={{ wg_tunnel_network }} action=drop

@@ -1,0 +1,76 @@
+Proves VPN WireGuard (delegacio 02) - 2026-11-30 17:58
+
+===== mikrotik0: interficie, peer i handshake =====
+                   uptime: 1m9s                       
+ 0  R ;;; vcorp-vpn
+      name="wg-vcorp" mtu=1420 listen-port=51820 
+;;; vcorp-vpn
+0 10.2.10.1/24  10.2.10.0  wg-vcorp   main
+ 0    ;;; vcorp-client1
+      interface=wg-vcorp name="peer1" 
+      endpoint-address="" endpoint-port=0 current-endpoint-address=10.0.2.2 
+      current-endpoint-port=33471 allowed-address=10.2.10.2/32 
+      client-endpoint="" client-allowed-address="" rx=1364 tx=1244 
+      last-handshake=30s 
+
+===== mikrotik0: tallafoc =====
+Columns: CHAIN, ACTION, BYTES, PACKETS
+# CHAIN    ACTION  BYTES  PACKETS
+;;; vcorp-vpn-input
+0 input    accept  1 700       12
+1 input    drop        0        0
+;;; vcorp-vpn-established
+2 forward  accept    916       11
+;;; vcorp-vpn-permetre
+3 forward  accept    168        2
+;;; vcorp-vpn-denegar
+4 forward  drop        0        0
+
+Columns: LIST, ADDRESS, CREATION-TIME
+# LIST              ADDRESS        CREATION-TIME      
+;;; vcorp-vpn
+0 vpn_autoritzades  10.2.0.128/26  2026-11-30 17:54:24
+;;; vcorp-vpn
+1 vpn_autoritzades  10.2.0.192/27  2026-11-30 17:54:25
+;;; vcorp-vpn
+2 vpn_autoritzades  10.2.0.224/28  2026-11-30 17:54:26
+
+
+===== Ruta de tornada cap al tunel (apresa per RIP) =====
+mikrotik1: DAr 10.2.10.0/24  10.2.0.225%ether2  main                120
+mikrotik2: DAr 10.2.10.0/24  10.2.0.229%ether2  main                120
+mikrotik3: DAr 10.2.10.0/24  10.2.0.233%ether2  main                120
+
+===== Ping des del client a cada xarxa autoritzada =====
+ping 10.2.10.1: 3 packets transmitted, 3 received, 0% packet loss, time 2048ms
+ping 10.2.0.133: 3 packets transmitted, 3 received, 0% packet loss, time 2003ms
+ping 10.2.0.193: 3 packets transmitted, 3 received, 0% packet loss, time 2039ms
+ping 10.2.0.226: 3 packets transmitted, 3 received, 0% packet loss, time 2001ms
+ping 10.2.0.230: 3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+ping 10.2.0.234: 3 packets transmitted, 3 received, 0% packet loss, time 2002ms
+
+===== SSH per la VPN (directe, sense saltar per mikrotik0) =====
+pve01 (10.2.0.133): pve01
+mikrotik3 (10.2.0.234): mikrotik3
+
+===== Tunel dividit: per on surt cada desti =====
+10.2.0.133 -> dev vcorp02
+10.2.0.234 -> dev vcorp02
+1.1.1.1 -> dev wlo1
+10.2.0.1 -> dev wlo1
+10.2.3.129 -> dev wlo1
+ping 1.1.1.1 (internet directe): 3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+
+===== Prova manual: el tallafoc de mikrotik0 bloqueja les xarxes no autoritzades =====
+Copia temporal del client amb 10.2.3.0/25 (planta 3) afegit a AllowedIPs (despres l'he esborrada)
+ip route get 10.2.3.1 -> dev vcorptest        (el paquet si que entra pel tunel)
+ping 10.2.3.1 (planta 3, NO autoritzada): 3 packets transmitted, 0 received, 100% packet loss
+comptador de la regla vcorp-vpn-denegar: abans=0 despres=3
+
+===== Prova manual: persistencia =====
+nmcli connection down vcorp02                       -> tunel desactivat
+ansible-playbook playbooks/stop_routers.yml         -> changed=4
+ansible-playbook playbooks/start_routers.yml        -> changed=4
+nmcli connection up vcorp02                         -> tunel reactivat
+mikrotik0 uptime: 45s, last-handshake=6s
+ping 10.2.10.1 / 10.2.0.133 / 10.2.0.234: 0% packet loss

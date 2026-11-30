@@ -1,0 +1,23 @@
+---
+# Claus del client al node de control (es creen nomes la primera vegada)
+- name: Crear el directori local de la VPN (fora de git)
+  ansible.builtin.file:
+    path: "{{ wg_vpn_dir }}"
+    state: directory
+    mode: "0700"
+
+- name: Generar la clau privada del client
+  ansible.builtin.shell: "umask 077 && wg genkey > {{ wg_vpn_dir }}/{{ wg_client_name }}.key"
+  args:
+    creates: "{{ wg_vpn_dir }}/{{ wg_client_name }}.key"
+  no_log: true
+
+- name: Calcular la clau publica del client
+  ansible.builtin.shell: "wg pubkey < {{ wg_vpn_dir }}/{{ wg_client_name }}.key"
+  register: wg_pubkey_cmd
+  changed_when: false
+  no_log: true
+
+- name: Guardar la clau publica del client per al servidor
+  ansible.builtin.set_fact:
+    wg_client_public_key: "{{ wg_pubkey_cmd.stdout | trim }}"

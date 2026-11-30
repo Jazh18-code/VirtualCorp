@@ -1,0 +1,41 @@
+---
+# Reenviament UDP de VirtualBox: port del meu PC -> port de mikrotik0 (targeta NAT)
+- name: Consultar les regles de reenviament de la VM
+  ansible.builtin.command:
+    argv:
+      - "{{ vboxmanage_bin }}"
+      - showvminfo
+      - "{{ vm_name }}"
+      - --machinereadable
+  register: vm_info
+  changed_when: false
+
+- name: Preparar la regla que volem
+  ansible.builtin.set_fact:
+    forward_rule: "{{ forward_name }},udp,{{ forward_host_ip }},{{ forward_host_port }},,{{ forward_guest_port }}"
+
+# si ja hi ha una regla amb aquest nom pero amb altres valors, l'esborro
+- name: Esborrar la regla antiga si es diferent
+  ansible.builtin.command:
+    argv:
+      - "{{ vboxmanage_bin }}"
+      - controlvm
+      - "{{ vm_name }}"
+      - natpf1
+      - delete
+      - "{{ forward_name }}"
+  when:
+    - "'=\"' + forward_name + ',' in vm_info.stdout"
+    - "'\"' + forward_rule + '\"' not in vm_info.stdout"
+  changed_when: true
+
+- name: Crear la regla de reenviament UDP
+  ansible.builtin.command:
+    argv:
+      - "{{ vboxmanage_bin }}"
+      - controlvm
+      - "{{ vm_name }}"
+      - natpf1
+      - "{{ forward_rule }}"
+  when: "'\"' + forward_rule + '\"' not in vm_info.stdout"
+  changed_when: true
