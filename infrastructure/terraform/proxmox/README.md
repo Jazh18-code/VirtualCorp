@@ -1,16 +1,18 @@
 # Terraform - contenidors LXC a Proxmox (delegació 02)
 
-Crea el contenidor `dhcp01` a `pve01`. Després Ansible hi instal·la Kea (`automation/ansible`, playbook `configure_dhcp_dns.yml`). Tot junt: `make deploy_dhcp` a l'arrel del repositori.
+Crea els contenidors `dhcp01` (Kea) i `dns01` (BIND9) a `pve01` i escriu l'inventari d'Ansible `automation/ansible/inventories/proxmox_lxc.yml`. Després Ansible hi instal·la els serveis (playbook `configure_dhcp_dns.yml`). Tot junt: `make deploy_dns` (o `make deploy_dhcp` només per a Kea i els relays).
+
+`dns01` i l'inventari generat s'expliquen a [docs/activitat5-dns.md](../../../docs/activitat5-dns.md).
 
 - Terraform **v1.17.2** (cal 1.6 o més), instal·lat al meu PC des del repositori APT de HashiCorp.
-- Proveïdor **bpg/proxmox 0.112.0** (`~> 0.112.0` a `main.tf`, fixat a `.terraform.lock.hcl`).
+- Proveïdors **bpg/proxmox 0.112.0** (`~> 0.112.0`) i **hashicorp/local 2.9.1** (`~> 2.9.0`), fixats a `.terraform.lock.hcl`.
 - S'arriba a l'API de Proxmox (`https://10.2.0.133:8006/`) per la VPN WireGuard: `nmcli connection up vcorp02`.
 
 ## Fitxers
 
 | Fitxer | Què hi ha | A git? |
 |---|---|---|
-| `main.tf` | proveïdor i recurs `proxmox_virtual_environment_container.dhcp01` | sí |
+| `main.tf` | proveïdors, contenidors `dhcp01` i `dns01`, i `local_file` de l'inventari | sí |
 | `variables.tf` | endpoint, node, id del token, plantilla, claus ssh i dades de `dhcp01` | sí |
 | `.terraform.lock.hcl` | versió i sumes del proveïdor | sí |
 | `terraform.local.tfvars` | **secret del token** (permisos 600) | **no** (`*.tfvars`) |

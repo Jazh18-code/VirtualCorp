@@ -1,0 +1,9 @@
+// {{ ansible_managed }}
+// Zones de la delegacio 02 (dades a group_vars/bind_dns/zones.yml)
+{% for zona in bind_zones %}
+
+zone "{{ zona.nom }}" {
+    type primary;
+    file "/etc/bind/zones/db.{{ zona.nom }}";
+};
+{% endfor %}

@@ -15,7 +15,7 @@ BASH_DIR := $(PROJECT_ROOT)/infrastructure/bash
 BOOTSTRAP_DIR := $(PROJECT_ROOT)/automation/scripts/bootstrap
 
 .PHONY: help validate deploy-routers delete-routers reset-routers reset_routers ssh-keys routeros-box
-.PHONY: create_templates deploy_equipment validate_equipment deploy_dhcp
+.PHONY: create_templates deploy_equipment validate_equipment deploy_dhcp deploy_dns
 
 help:
 	@printf '%s\n' \
@@ -24,6 +24,7 @@ help:
 	  '  deploy_equipment   Deploy servers, printers, desktops and pve01' \
 	  '  validate_equipment Check templates, clones, networks and pve01' \
 	  '  deploy_dhcp        Deploy dhcp01 (Terraform) and Kea + DHCP relays (Ansible)' \
+	  '  deploy_dns         Deploy dhcp01 + dns01 (Terraform) and Kea, relays and BIND9 (Ansible)' \
 	  '  deploy-routers  Create and configure the router VMs' \
 	  '  delete-routers  Delete the router VM group' \
 	  '  reset-routers   Delete and redeploy the router VMs' \
@@ -63,4 +64,7 @@ validate_equipment:
 	"$(PROJECT_ROOT)/automation/scripts/validate_equipment.sh"
 
 deploy_dhcp:
-	"$(BASH_DIR)/deploy_dhcp.sh"
+	"$(BASH_DIR)/deploy_serveis.sh" dhcp
+
+deploy_dns:
+	"$(BASH_DIR)/deploy_serveis.sh" dns

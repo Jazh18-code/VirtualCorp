@@ -1,0 +1,105 @@
+---
+# BIND9 a dns01: autoritatiu per a les zones de la delegacio i reenviador per a la resta
+
+# Abans que hi hagi BIND, el DNS que dona el DHCP (10.2.0.137) es el mateix dns01 i no respon.
+# Per instal·lar posem 8.8.8.8 de forma temporal (es treu al final)
+- name: DNS temporal per poder instal·lar si BIND encara no funciona
+  ansible.builtin.raw: systemctl is-active --quiet named || grep -q '^nameserver 8.8.8.8' /etc/resolv.conf || (echo 'nameserver 8.8.8.8' >> /etc/resolv.conf && echo AFEGIT)
+  register: bind_dns_temporal
+  changed_when: "'AFEGIT' in bind_dns_temporal.stdout"
+
+- name: Instal·lar BIND9 i les eines (dig)
+  ansible.builtin.apt:
+    name:
+      - bind9
+      - bind9-dnsutils
+    state: present
+    update_cache: true
+    cache_valid_time: 86400
+
+# IPs de cada equip: del pla d'adreçament (el mateix que fa servir Kea)
+- name: Llegir el pla d'adreçament
+  community.general.read_csv:
+    path: "{{ bind_address_plan }}"
+    delimiter: "\t"
+  register: bind_pla
+  delegate_to: localhost
+
+- name: Fer el diccionari nom -> IP
+  ansible.builtin.set_fact:
+    bind_ips: "{{ bind_pla.list | rejectattr('ip', 'equalto', '-') | items2dict(key_name='nom', value_name='ip') }}"
+
+- name: Comprovar que tots els equips de les zones son al pla d'adreçament
+  ansible.builtin.assert:
+    that: item.1.equip in bind_ips
+    fail_msg: "{{ item.1.equip }} no te IP al pla d'adreçament"
+    quiet: true
+  loop: "{{ bind_zones | subelements('registres') }}"
+  loop_control:
+    label: "{{ item.0.nom }}: {{ item.1.nom }}"
+  when: item.1.equip is defined
+
+- name: Directori de les zones
+  ansible.builtin.file:
+    path: /etc/bind/zones
+    state: directory
+    owner: root
+    group: bind
+    mode: "0750"
+
+# cada fitxer es valida abans de copiar-lo; si te errors no es toca el que funciona
+- name: Fitxers de zona
+  ansible.builtin.template:
+    src: zona.db.j2
+    dest: "/etc/bind/zones/db.{{ zona.nom }}"
+    owner: root
+    group: bind
+    mode: "0640"
+    validate: "named-checkzone {{ zona.nom }} %s"
+  loop: "{{ bind_zones }}"
+  loop_control:
+    loop_var: zona
+    label: "{{ zona.nom }}"
+  notify: recarregar bind
+
+- name: Opcions globals (ACL, recursio, reenviador)
+  ansible.builtin.template:
+    src: named.conf.options.j2
+    dest: /etc/bind/named.conf.options
+    owner: root
+    group: bind
+    mode: "0640"
+    validate: named-checkconf %s
+  notify: recarregar bind
+
+- name: Declaracio de les zones
+  ansible.builtin.template:
+    src: named.conf.local.j2
+    dest: /etc/bind/named.conf.local
+    owner: root
+    group: bind
+    mode: "0640"
+    validate: named-checkconf %s
+  notify: recarregar bind
+
+- name: BIND activat a l'arrencada i en marxa
+  ansible.builtin.service:
+    name: named
+    state: started
+    enabled: true
+
+- name: Aplicar la recarrega ara si hi ha canvis
+  ansible.builtin.meta: flush_handlers
+
+- name: Comprovar que BIND esta actiu
+  ansible.builtin.command: systemctl is-active named
+  register: bind_estat
+  changed_when: false
+  failed_when: bind_estat.stdout != "active"
+
+# ja hi ha BIND: treure el DNS temporal (dns01 es pregunta a si mateix)
+- name: Treure el DNS temporal
+  ansible.builtin.lineinfile:
+    path: /etc/resolv.conf
+    line: nameserver 8.8.8.8
+    state: absent

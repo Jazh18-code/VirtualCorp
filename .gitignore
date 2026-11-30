@@ -208,3 +208,6 @@ __pycache__/
 venv/
 .venv/
 
+
+# Inventari generat per Terraform (activitat DNS)
+automation/ansible/inventories/proxmox_lxc.yml

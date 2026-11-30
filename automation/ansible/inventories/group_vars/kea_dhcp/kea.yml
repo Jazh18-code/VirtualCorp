@@ -1,7 +1,7 @@
 # Configuracio de Kea DHCP (dhcp01). Les reserves surten de configs/address-plan.tsv
 kea_interface: eth0
 kea_dns_server: 10.2.0.137     # dns01, es desplegara a la propera activitat
-kea_domain: virtualcorp.local
+kea_domain: "{{ vcorp_domini }}.lan"
 kea_valid_lifetime: 3600
 kea_address_plan: "{{ inventory_dir }}/../../../configs/address-plan.tsv"
 

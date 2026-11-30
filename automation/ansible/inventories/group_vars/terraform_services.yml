@@ -1,0 +1,4 @@
+# Si Terraform no posa IP fixa al servei (dns01 va per DHCP), la IP per entrar-hi
+# surt de terraform_service_ip_assignments (es la de la reserva de Kea).
+# dhcp01 ja porta ansible_host a l'inventari generat, que te mes prioritat.
+ansible_host: "{{ terraform_service_ip_assignments | selectattr('hostname', 'equalto', hostname) | map(attribute='ip_address') | first }}"

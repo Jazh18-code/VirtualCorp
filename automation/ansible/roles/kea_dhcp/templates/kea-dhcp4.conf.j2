@@ -3,7 +3,11 @@
 {
   "Dhcp4": {
     "interfaces-config": {
-      "interfaces": [ "{{ kea_interface }}" ]
+      "interfaces": [ "{{ kea_interface }}" ],
+      // a l'arrencada Kea pot començar abans que eth0 estigui UP: que ho torni a provar
+      "service-sockets-require-all": true,
+      "service-sockets-max-retries": 60,
+      "service-sockets-retry-wait-time": 5000
     },
     "lease-database": {
       "type": "memfile",

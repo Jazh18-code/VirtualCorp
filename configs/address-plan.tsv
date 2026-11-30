@@ -1,7 +1,7 @@
 nom	xarxa	ip	mac	tipus
 pve01	privada	10.2.0.133	08:00:27:45:4f:bb	fixa
-dhcp01	privada	10.2.0.136	-	fixa
-dns01	privada	10.2.0.137	-	fixa
+dhcp01	privada	10.2.0.136	-	terraform
+dns01	privada	10.2.0.137	-	terraform
 dbsrv	privada	10.2.0.134	08:00:27:12:0e:dc	reserva
 infosrv	privada	10.2.0.135	08:00:27:8f:35:f5	reserva
 websrv	dmz	10.2.0.197	08:00:27:9b:64:1b	reserva

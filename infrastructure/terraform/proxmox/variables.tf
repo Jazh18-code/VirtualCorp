@@ -69,3 +69,28 @@ variable "dhcp01" {
     datastore = "local-lvm"
   }
 }
+
+# Contenidor del servei DNS (BIND9). IP per DHCP amb reserva a Kea (10.2.0.137)
+variable "dns01" {
+  description = "Dades del contenidor dns01"
+  type = object({
+    id          = number
+    hostname    = string
+    mac_address = string
+    bridge      = string
+    cores       = number
+    memory      = number
+    disk_gb     = number
+    datastore   = string
+  })
+  default = {
+    id          = 202
+    hostname    = "dns01"
+    mac_address = "02:00:00:00:00:89" # 02 = MAC local (no es de cap fabricant), 0x89 = 137
+    bridge      = "vmbr0"
+    cores       = 1
+    memory      = 512
+    disk_gb     = 6
+    datastore   = "local-lvm"
+  }
+}

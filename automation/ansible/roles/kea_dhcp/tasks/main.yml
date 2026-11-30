@@ -22,9 +22,35 @@
   register: kea_pla
   delegate_to: localhost
 
-- name: Quedar-me amb les reserves
+- name: Quedar-me amb les reserves dels equips de VirtualBox
   ansible.builtin.set_fact:
     kea_reserves: "{{ kea_pla.list | selectattr('tipus', 'equalto', 'reserva') | list }}"
+
+# Serveis de Terraform (inventari generat proxmox_lxc.yml): MAC i xarxa de l'inventari.
+# IP: la de vcorp_ipv4_cidr si Terraform la posa fixa; si no, la de terraform_service_ip_assignments
+- name: Comprovar que cada servei de Terraform te MAC, xarxa i una sola IP dins la subxarxa i fora del pool
+  ansible.builtin.assert:
+    that:
+      - hostvars[item].vcorp_mac_address | default('') | length > 0
+      - subxarxa | length == 1
+      - ips | length == 1
+      - subxarxa[0].subnet | ansible.utils.network_in_usable(ips[0])
+      - not (ips[0] | ansible.utils.ipaddr('int') >= pool_inici and ips[0] | ansible.utils.ipaddr('int') <= pool_final)
+    fail_msg: "{{ item }}: falta la MAC o la xarxa, no te una unica IP o la IP no es valida per a la subxarxa"
+    quiet: true
+  vars:
+    ips: "{{ [hostvars[item].vcorp_ipv4_cidr.split('/')[0]] if hostvars[item].vcorp_ipv4_cidr is defined else (terraform_service_ip_assignments | selectattr('hostname', 'equalto', hostvars[item].hostname) | map(attribute='ip_address') | list) }}"
+    subxarxa: "{{ kea_subnets | selectattr('xarxa', 'equalto', hostvars[item].vcorp_network | default('')) | list }}"
+    pool_inici: "{{ subxarxa[0].pool.split(' - ')[0] | ansible.utils.ipaddr('int') }}"
+    pool_final: "{{ subxarxa[0].pool.split(' - ')[1] | ansible.utils.ipaddr('int') }}"
+  loop: "{{ groups['terraform_services'] }}"
+
+- name: Afegir les reserves dels serveis de Terraform
+  ansible.builtin.set_fact:
+    kea_reserves: "{{ kea_reserves + [{'nom': hostvars[item].hostname, 'xarxa': hostvars[item].vcorp_network, 'ip': ip, 'mac': hostvars[item].vcorp_mac_address}] }}"
+  vars:
+    ip: "{{ hostvars[item].vcorp_ipv4_cidr.split('/')[0] if hostvars[item].vcorp_ipv4_cidr is defined else (terraform_service_ip_assignments | selectattr('hostname', 'equalto', hostvars[item].hostname) | map(attribute='ip_address') | first) }}"
+  loop: "{{ groups['terraform_services'] }}"
 
 # el fitxer nomes es copia si "kea-dhcp4 -t" diu que es correcte
 - name: Configuracio de Kea

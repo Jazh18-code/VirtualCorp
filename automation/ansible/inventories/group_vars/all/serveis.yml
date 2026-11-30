@@ -1,0 +1,7 @@
+# IP que han de tenir els serveis de Terraform que van per DHCP (reserva a Kea)
+terraform_service_ip_assignments:
+  - hostname: dns01
+    ip_address: 10.2.0.137
+
+# Nom de la delegacio (zones DNS: <nom>.com, <nom>.lan i plantaXX.<nom>.lan)
+vcorp_domini: jhoanluisaduvirifp25

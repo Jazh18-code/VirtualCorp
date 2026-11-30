@@ -1,0 +1,11 @@
+---
+# Abans de recarregar es comprova tota la configuracio amb les zones (-z).
+# Si falla, no es recarrega i BIND continua amb la configuracio anterior
+- name: Comprovar tota la configuracio de BIND
+  ansible.builtin.command: named-checkconf -z
+  changed_when: false
+  listen: recarregar bind
+
+- name: Recarregar BIND
+  ansible.builtin.command: rndc reload
+  listen: recarregar bind

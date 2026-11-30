@@ -1,0 +1,151 @@
+proxmox_virtual_environment_container.dhcp01: Refreshing state... [id=201]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # local_file.ansible_inventory will be created
+  + resource "local_file" "ansible_inventory" {
+      + content              = <<-EOT
+            # Fitxer generat per Terraform (infrastructure/terraform/proxmox). NO editar a ma
+            "all":
+              "children":
+                "proxmox_lxc":
+                  "children":
+                    "bind_dns":
+                      "hosts":
+                        "dns01": {}
+                    "kea_dhcp":
+                      "hosts":
+                        "dhcp01": {}
+                    "terraform_services":
+                      "hosts":
+                        "dhcp01":
+                          "ansible_host": "10.2.0.136"
+                          "hostname": "dhcp01"
+                          "vcorp_ipv4_cidr": "10.2.0.136/26"
+                          "vcorp_mac_address": "bc:24:11:4a:f8:a9"
+                          "vcorp_network": "privada"
+                          "vcorp_vmid": 201
+                        "dns01":
+                          "hostname": "dns01"
+                          "vcorp_mac_address": "02:00:00:00:00:89"
+                          "vcorp_network": "privada"
+                          "vcorp_vmid": 202
+        EOT
+      + content_base64sha256 = (known after apply)
+      + content_base64sha512 = (known after apply)
+      + content_md5          = (known after apply)
+      + content_sha1         = (known after apply)
+      + content_sha256       = (known after apply)
+      + content_sha512       = (known after apply)
+      + directory_permission = "0777"
+      + file_permission      = "0644"
+      + filename             = "./../../../automation/ansible/inventories/proxmox_lxc.yml"
+      + id                   = (known after apply)
+    }
+
+  # proxmox_virtual_environment_container.dns01 will be created
+  + resource "proxmox_virtual_environment_container" "dns01" {
+      + description    = <<-EOT
+            BIND9 DNS de la delegacio 02. Gestionat per Terraform
+        EOT
+      + id             = (known after apply)
+      + ipv4           = (known after apply)
+      + ipv6           = (known after apply)
+      + node_name      = "pve01"
+      + protection     = false
+      + start_on_boot  = true
+      + started        = true
+      + tags           = [
+          + "vcorp",
+          + "dns",
+        ]
+      + template       = false
+      + timeout_clone  = 1800
+      + timeout_create = 1800
+      + timeout_delete = 60
+      + timeout_start  = 300
+      + timeout_update = 1800
+      + unprivileged   = true
+      + vm_id          = 202
+
+      + cpu {
+          + architecture = "amd64"
+          + cores        = 1
+          + limit        = 0
+          + units        = (known after apply)
+        }
+
+      + disk {
+          + acl               = false
+          + datastore_id      = "local-lvm"
+          + path_in_datastore = (known after apply)
+          + quota             = false
+          + replicate         = false
+          + size              = 6
+        }
+
+      + features {
+          + fuse    = false
+          + keyctl  = false
+          + mknod   = false
+          + nesting = true
+        }
+
+      + initialization {
+          + hostname = "dns01"
+
+          + ip_config {
+              + ipv4 {
+                  + address = "dhcp"
+                }
+            }
+
+          + user_account {
+              + keys = [
+                  + "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK313FBREF929KceJ7V98F8Hwywf+dgXuXtiCkuCMMSe vcorp_auditor@virtualcorp",
+                  + "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAB8hsvkVISdYWesKR56Gzb1e5/UhA/5/3QPFqqroZ7m vcorp_sysadmin@virtualcorp",
+                ]
+            }
+        }
+
+      + memory {
+          + dedicated = 512
+          + swap      = 0
+        }
+
+      + network_interface {
+          + bridge       = "vmbr0"
+          + enabled      = true
+          + firewall     = false
+          + host_managed = false
+          + mac_address  = "02:00:00:00:00:89"
+          + mtu          = 0
+          + name         = "eth0"
+          + rate_limit   = 0
+          + vlan_id      = 0
+        }
+
+      + operating_system {
+          + template_file_id = "local:vztmpl/debian-13-standard_13.6-1_amd64.tar.zst"
+          + type             = "debian"
+        }
+    }
+
+Plan: 2 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + dns01  = {
+      + id          = 202
+      + mac_address = "02:00:00:00:00:89"
+    }
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "tfplan"

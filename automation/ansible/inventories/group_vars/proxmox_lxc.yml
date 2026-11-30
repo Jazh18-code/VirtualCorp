@@ -1,0 +1,3 @@
+# Contenidors LXC de Proxmox (inventari generat per Terraform: proxmox_lxc.yml)
+ansible_user: root
+ansible_ssh_private_key_file: "{{ lookup('env', 'HOME') }}/.ssh/vcorp_sysadmin"

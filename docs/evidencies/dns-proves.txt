@@ -1,0 +1,106 @@
+Proves DNS (delegacio 02) - 2026-11-30 19:42
+
+===== Zones (dig des del meu PC, per la VPN) =====
+-- jhoanluisaduvirifp25.com
+jhoanluisaduvirifp25.com. 3600	IN	SOA	ns1.jhoanluisaduvirifp25.com. hostmaster.jhoanluisaduvirifp25.com. 2026120101 3600 900 1209600 300
+jhoanluisaduvirifp25.com. 3600	IN	NS	ns1.jhoanluisaduvirifp25.com.
+websrv.jhoanluisaduvirifp25.com. 3600 IN A	10.2.0.197
+flags: flags: qr aa rd ra  servidor: SERVER: 10.2.0.137#53(10.2.0.137)
+-- jhoanluisaduvirifp25.lan
+jhoanluisaduvirifp25.lan. 3600	IN	SOA	ns1.jhoanluisaduvirifp25.lan. hostmaster.jhoanluisaduvirifp25.lan. 2026120101 3600 900 1209600 300
+jhoanluisaduvirifp25.lan. 3600	IN	NS	ns1.jhoanluisaduvirifp25.lan.
+dbsrv.jhoanluisaduvirifp25.lan.	3600 IN	A	10.2.0.134
+flags: flags: qr aa rd ra  servidor: SERVER: 10.2.0.137#53(10.2.0.137)
+-- planta00.jhoanluisaduvirifp25.lan
+planta00.jhoanluisaduvirifp25.lan. 3600	IN SOA	ns1.planta00.jhoanluisaduvirifp25.lan. hostmaster.planta00.jhoanluisaduvirifp25.lan. 2026120101 3600 900 1209600 300
+planta00.jhoanluisaduvirifp25.lan. 3600	IN NS	ns1.planta00.jhoanluisaduvirifp25.lan.
+printer.planta00.jhoanluisaduvirifp25.lan. 3600	IN A 10.2.0.65
+flags: flags: qr aa rd ra  servidor: SERVER: 10.2.0.137#53(10.2.0.137)
+-- planta01.jhoanluisaduvirifp25.lan
+planta01.jhoanluisaduvirifp25.lan. 3600	IN SOA	ns1.planta01.jhoanluisaduvirifp25.lan. hostmaster.planta01.jhoanluisaduvirifp25.lan. 2026120101 3600 900 1209600 300
+planta01.jhoanluisaduvirifp25.lan. 3600	IN NS	ns1.planta01.jhoanluisaduvirifp25.lan.
+printer.planta01.jhoanluisaduvirifp25.lan. 3600	IN A 10.2.1.65
+flags: flags: qr aa rd ra  servidor: SERVER: 10.2.0.137#53(10.2.0.137)
+-- planta02.jhoanluisaduvirifp25.lan
+planta02.jhoanluisaduvirifp25.lan. 3600	IN SOA	ns1.planta02.jhoanluisaduvirifp25.lan. hostmaster.planta02.jhoanluisaduvirifp25.lan. 2026120101 3600 900 1209600 300
+planta02.jhoanluisaduvirifp25.lan. 3600	IN NS	ns1.planta02.jhoanluisaduvirifp25.lan.
+printer.planta02.jhoanluisaduvirifp25.lan. 3600	IN A 10.2.2.65
+flags: flags: qr aa rd ra  servidor: SERVER: 10.2.0.137#53(10.2.0.137)
+-- planta03.jhoanluisaduvirifp25.lan
+planta03.jhoanluisaduvirifp25.lan. 3600	IN SOA	ns1.planta03.jhoanluisaduvirifp25.lan. hostmaster.planta03.jhoanluisaduvirifp25.lan. 2026120101 3600 900 1209600 300
+planta03.jhoanluisaduvirifp25.lan. 3600	IN NS	ns1.planta03.jhoanluisaduvirifp25.lan.
+printer.planta03.jhoanluisaduvirifp25.lan. 3600	IN A 10.2.3.65
+flags: flags: qr aa rd ra  servidor: SERVER: 10.2.0.137#53(10.2.0.137)
+
+===== Domini extern =====
+example.com.		300	IN	A	104.20.23.154
+example.com.		300	IN	A	172.66.147.243
+flags: flags: qr rd ra ad  servidor: SERVER: 10.2.0.137#53(10.2.0.137)
+
+===== Transferencia de zona (AXFR) =====
+; Transfer failed.
+
+===== Clients (un per segment) =====
+
+--- websrv
+ip: 10.2.0.197 
+domain jhoanluisaduvirifp25.lan
+nameserver 10.2.0.137
+dbsrv.jhoanluisaduvirifp25.lan -> 10.2.0.134
+printer.planta00.jhoanluisaduvirifp25.lan -> 10.2.0.65
+websrv.jhoanluisaduvirifp25.com -> 10.2.0.197
+example.com -> 172.66.147.243
+
+--- dbsrv
+ip: 10.2.0.134 
+domain jhoanluisaduvirifp25.lan
+nameserver 10.2.0.137
+dbsrv.jhoanluisaduvirifp25.lan -> 10.2.0.134
+printer.planta00.jhoanluisaduvirifp25.lan -> 10.2.0.65
+websrv.jhoanluisaduvirifp25.com -> 10.2.0.197
+example.com -> 172.66.147.243
+
+--- conserge1
+ip: 10.2.0.100 
+domain jhoanluisaduvirifp25.lan
+nameserver 10.2.0.137
+dbsrv.jhoanluisaduvirifp25.lan -> 10.2.0.134
+printer.planta00.jhoanluisaduvirifp25.lan -> 10.2.0.65
+websrv.jhoanluisaduvirifp25.com -> 10.2.0.197
+example.com -> 172.66.147.243
+
+--- pc-pl1
+ip: 10.2.1.100 
+domain jhoanluisaduvirifp25.lan
+nameserver 10.2.0.137
+dbsrv.jhoanluisaduvirifp25.lan -> 10.2.0.134
+printer.planta01.jhoanluisaduvirifp25.lan -> 10.2.1.65
+websrv.jhoanluisaduvirifp25.com -> 10.2.0.197
+example.com -> 104.20.23.154
+
+--- pc-pl2
+ip: 10.2.2.100 
+domain jhoanluisaduvirifp25.lan
+nameserver 10.2.0.137
+dbsrv.jhoanluisaduvirifp25.lan -> 10.2.0.134
+printer.planta02.jhoanluisaduvirifp25.lan -> 10.2.2.65
+websrv.jhoanluisaduvirifp25.com -> 10.2.0.197
+example.com -> 104.20.23.154
+
+--- pc-pl3
+ip: 10.2.3.100 
+domain jhoanluisaduvirifp25.lan
+nameserver 10.2.0.137
+dbsrv.jhoanluisaduvirifp25.lan -> 10.2.0.134
+printer.planta03.jhoanluisaduvirifp25.lan -> 10.2.3.65
+websrv.jhoanluisaduvirifp25.com -> 10.2.0.197
+example.com -> 104.20.23.154
+
+--- pc-direccio
+ip: 10.2.3.140 
+domain jhoanluisaduvirifp25.lan
+nameserver 10.2.0.137
+dbsrv.jhoanluisaduvirifp25.lan -> 10.2.0.134
+printer.planta03.jhoanluisaduvirifp25.lan -> 10.2.3.65
+websrv.jhoanluisaduvirifp25.com -> 10.2.0.197
+example.com -> 104.20.23.154

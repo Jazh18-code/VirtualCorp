@@ -1,9 +1,10 @@
 ---
-# Serveis de xarxa: Kea DHCP a dhcp01 i DHCP relay als routers
-# (dhcp01 el crea abans Terraform: infrastructure/terraform/proxmox)
+# Serveis de xarxa: Kea DHCP (dhcp01), relays dels routers i BIND9 (dns01)
+# dhcp01 i dns01 els crea Terraform (infrastructure/terraform/proxmox), que tambe
+# escriu l'inventari inventories/proxmox_lxc.yml
 
 - name: Kea DHCP
-  hosts: dhcp
+  hosts: kea_dhcp
   gather_facts: false
   roles:
     - kea_dhcp
@@ -13,3 +14,46 @@
   gather_facts: false
   roles:
     - dhcp_relay
+
+# BIND nomes es configura quan dns01 ja te la IP de la seva reserva
+- name: Assegurar que dns01 te la IP de la reserva
+  hosts: localhost
+  gather_facts: false
+  vars:
+    dns01_ip: "{{ hostvars['dns01']['ansible_host'] }}"
+  tasks:
+    - name: Mirar si dns01 ja respon a la IP de la reserva
+      ansible.builtin.wait_for:
+        host: "{{ dns01_ip }}"
+        port: 22
+        timeout: 20
+      register: dns01_ssh
+      ignore_errors: true
+
+    - name: Reiniciar dns01 perque demani la IP nova a Kea
+      ansible.builtin.command: "ssh -F {{ playbook_dir }}/../../../configs/ssh/ssh_config pve01 pct reboot {{ hostvars['dns01']['vcorp_vmid'] }}"
+      when: dns01_ssh is failed
+      changed_when: true
+
+    - name: Esperar dns01 a {{ dns01_ip }}
+      ansible.builtin.wait_for:
+        host: "{{ dns01_ip }}"
+        port: 22
+        timeout: 180
+
+    # si Terraform el torna a crear te una clau ssh nova
+    - name: Llegir la clau ssh de dns01
+      ansible.builtin.command: "ssh-keyscan -t ed25519 {{ dns01_ip }}"
+      register: dns01_clau
+      changed_when: false
+
+    - name: Guardar la clau ssh de dns01 a known_hosts
+      ansible.builtin.known_hosts:
+        name: "{{ dns01_ip }}"
+        key: "{{ dns01_clau.stdout_lines | select('match', '^' + dns01_ip) | first }}"
+
+- name: BIND9 DNS
+  hosts: bind_dns
+  gather_facts: false
+  roles:
+    - bind_dns

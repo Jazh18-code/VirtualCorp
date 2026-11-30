@@ -1,0 +1,26 @@
+; {{ ansible_managed }}
+; Zona {{ zona.nom }}
+$TTL {{ bind_ttl }}
+@   IN  SOA ns1.{{ zona.nom }}. hostmaster.{{ zona.nom }}. (
+            {{ bind_serial }} ; serial (AAAAMMDDnn)
+            {{ bind_refresh }}       ; refresh
+            {{ bind_retry }}        ; retry
+            {{ bind_expire }}    ; expire
+            {{ bind_negatiu }} )      ; TTL de les respostes negatives
+
+    IN  NS  ns1.{{ zona.nom }}.
+ns1 IN  A   {{ bind_ips['dns01'] }}
+
+{% for r in zona.registres %}
+{% if r.cname is defined %}
+{{ r.nom }}  IN  CNAME  {{ r.cname }}
+{% else %}
+{{ r.nom }}  IN  A  {{ r.ip if r.ip is defined else bind_ips[r.equip] }}
+{% endif %}
+{% endfor %}
+{% for s in zona.subzones | default([]) %}
+
+; subzona {{ s }}.{{ zona.nom }} (tambe la serveix aquest servidor)
+{{ s }}  IN  NS  ns1.{{ s }}.{{ zona.nom }}.
+ns1.{{ s }}  IN  A  {{ bind_ips['dns01'] }}
+{% endfor %}

@@ -1,0 +1,461 @@
+### 1a execucio: configure_dhcp_dns.yml
+
+PLAY [Kea DHCP] ****************************************************************
+
+TASK [kea_dhcp : Instal·lar python3 si no hi es] *******************************
+ok: [dhcp01]
+
+TASK [kea_dhcp : Instal·lar el servidor Kea DHCPv4] ****************************
+ok: [dhcp01]
+
+TASK [kea_dhcp : Llegir el pla d'adreçament] ***********************************
+ok: [dhcp01 -> localhost]
+
+TASK [kea_dhcp : Quedar-me amb les reserves dels equips de VirtualBox] *********
+ok: [dhcp01]
+
+TASK [kea_dhcp : Comprovar que cada servei de Terraform te MAC, xarxa i una sola IP dins la subxarxa i fora del pool] ***
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: The `ansible.module_utils.common._collections_compat` module is deprecated. This feature will be removed from ansible-core version 2.24. Use `collections.abc` from the Python standard library instead.
+[DEPRECATION WARNING]: Importing 'to_text' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+[DEPRECATION WARNING]: Importing 'to_native' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+ok: [dhcp01] => (item=dhcp01)
+ok: [dhcp01] => (item=dns01)
+
+TASK [kea_dhcp : Afegir les reserves dels serveis de Terraform] ****************
+ok: [dhcp01] => (item=dhcp01)
+ok: [dhcp01] => (item=dns01)
+
+TASK [kea_dhcp : Configuracio de Kea] ******************************************
+ok: [dhcp01]
+
+TASK [kea_dhcp : Kea activat a l'arrencada i en marxa] *************************
+ok: [dhcp01]
+
+TASK [kea_dhcp : Aplicar el reinici ara si la configuracio ha canviat] *********
+
+TASK [kea_dhcp : Comprovar que Kea esta actiu] *********************************
+ok: [dhcp01]
+
+PLAY [DHCP relay als routers] **************************************************
+
+TASK [dhcp_relay : Configurar cada relay del router] ***************************
+included: /home/jhoan/VirtualCorp/automation/ansible/roles/dhcp_relay/tasks/relay.yml for mikrotik0 => (item=vcorp-dmz)
+included: /home/jhoan/VirtualCorp/automation/ansible/roles/dhcp_relay/tasks/relay.yml for mikrotik0 => (item=vcorp-privada)
+included: /home/jhoan/VirtualCorp/automation/ansible/roles/dhcp_relay/tasks/relay.yml for mikrotik1 => (item=vcorp-planta00)
+included: /home/jhoan/VirtualCorp/automation/ansible/roles/dhcp_relay/tasks/relay.yml for mikrotik2 => (item=vcorp-planta01)
+included: /home/jhoan/VirtualCorp/automation/ansible/roles/dhcp_relay/tasks/relay.yml for mikrotik2 => (item=vcorp-planta02)
+included: /home/jhoan/VirtualCorp/automation/ansible/roles/dhcp_relay/tasks/relay.yml for mikrotik3 => (item=vcorp-planta03)
+included: /home/jhoan/VirtualCorp/automation/ansible/roles/dhcp_relay/tasks/relay.yml for mikrotik3 => (item=vcorp-direccio)
+
+TASK [dhcp_relay : vcorp-dmz: mirar si existeix] *******************************
+[WARNING]: ansible-pylibssh not installed, falling back to paramiko
+[DEPRECATION WARNING]: The paramiko connection plugin is deprecated. This feature will be removed from ansible-core version 2.21.
+ok: [mikrotik0]
+
+TASK [dhcp_relay : vcorp-dmz: crear-lo] ****************************************
+skipping: [mikrotik0]
+
+TASK [dhcp_relay : vcorp-dmz: llegir els valors actuals] ***********************
+ok: [mikrotik0]
+
+TASK [dhcp_relay : vcorp-dmz: corregir-lo si es diferent o esta desactivat] ****
+skipping: [mikrotik0]
+
+TASK [dhcp_relay : vcorp-privada: mirar si existeix] ***************************
+ok: [mikrotik0]
+
+TASK [dhcp_relay : vcorp-privada: crear-lo] ************************************
+skipping: [mikrotik0]
+
+TASK [dhcp_relay : vcorp-privada: llegir els valors actuals] *******************
+ok: [mikrotik0]
+
+TASK [dhcp_relay : vcorp-privada: corregir-lo si es diferent o esta desactivat] ***
+skipping: [mikrotik0]
+
+TASK [dhcp_relay : vcorp-planta00: mirar si existeix] **************************
+ok: [mikrotik1]
+
+TASK [dhcp_relay : vcorp-planta00: crear-lo] ***********************************
+skipping: [mikrotik1]
+
+TASK [dhcp_relay : vcorp-planta00: llegir els valors actuals] ******************
+ok: [mikrotik1]
+
+TASK [dhcp_relay : vcorp-planta00: corregir-lo si es diferent o esta desactivat] ***
+skipping: [mikrotik1]
+
+TASK [dhcp_relay : vcorp-planta01: mirar si existeix] **************************
+ok: [mikrotik2]
+
+TASK [dhcp_relay : vcorp-planta01: crear-lo] ***********************************
+skipping: [mikrotik2]
+
+TASK [dhcp_relay : vcorp-planta01: llegir els valors actuals] ******************
+ok: [mikrotik2]
+
+TASK [dhcp_relay : vcorp-planta01: corregir-lo si es diferent o esta desactivat] ***
+skipping: [mikrotik2]
+
+TASK [dhcp_relay : vcorp-planta02: mirar si existeix] **************************
+ok: [mikrotik2]
+
+TASK [dhcp_relay : vcorp-planta02: crear-lo] ***********************************
+skipping: [mikrotik2]
+
+TASK [dhcp_relay : vcorp-planta02: llegir els valors actuals] ******************
+ok: [mikrotik2]
+
+TASK [dhcp_relay : vcorp-planta02: corregir-lo si es diferent o esta desactivat] ***
+skipping: [mikrotik2]
+
+TASK [dhcp_relay : vcorp-planta03: mirar si existeix] **************************
+ok: [mikrotik3]
+
+TASK [dhcp_relay : vcorp-planta03: crear-lo] ***********************************
+skipping: [mikrotik3]
+
+TASK [dhcp_relay : vcorp-planta03: llegir els valors actuals] ******************
+ok: [mikrotik3]
+
+TASK [dhcp_relay : vcorp-planta03: corregir-lo si es diferent o esta desactivat] ***
+skipping: [mikrotik3]
+
+TASK [dhcp_relay : vcorp-direccio: mirar si existeix] **************************
+ok: [mikrotik3]
+
+TASK [dhcp_relay : vcorp-direccio: crear-lo] ***********************************
+skipping: [mikrotik3]
+
+TASK [dhcp_relay : vcorp-direccio: llegir els valors actuals] ******************
+ok: [mikrotik3]
+
+TASK [dhcp_relay : vcorp-direccio: corregir-lo si es diferent o esta desactivat] ***
+skipping: [mikrotik3]
+
+PLAY [Assegurar que dns01 te la IP de la reserva] ******************************
+
+TASK [Mirar si dns01 ja respon a la IP de la reserva] **************************
+ok: [localhost]
+
+TASK [Reiniciar dns01 perque demani la IP nova a Kea] **************************
+skipping: [localhost]
+
+TASK [Esperar dns01 a 10.2.0.137] **********************************************
+ok: [localhost]
+
+TASK [Llegir la clau ssh de dns01] *********************************************
+ok: [localhost]
+
+TASK [Guardar la clau ssh de dns01 a known_hosts] ******************************
+ok: [localhost]
+
+PLAY [BIND9 DNS] ***************************************************************
+
+TASK [bind_dns : DNS temporal per poder instal·lar si BIND encara no funciona] ***
+ok: [dns01]
+
+TASK [bind_dns : Instal·lar BIND9 i les eines (dig)] ***************************
+ok: [dns01]
+
+TASK [bind_dns : Llegir el pla d'adreçament] ***********************************
+ok: [dns01 -> localhost]
+
+TASK [bind_dns : Fer el diccionari nom -> IP] **********************************
+ok: [dns01]
+
+TASK [bind_dns : Comprovar que tots els equips de les zones son al pla d'adreçament] ***
+ok: [dns01] => (item=jhoanluisaduvirifp25.com: websrv)
+skipping: [dns01] => (item=jhoanluisaduvirifp25.com: www) 
+ok: [dns01] => (item=jhoanluisaduvirifp25.lan: pve01)
+ok: [dns01] => (item=jhoanluisaduvirifp25.lan: dhcp01)
+ok: [dns01] => (item=jhoanluisaduvirifp25.lan: dns01)
+ok: [dns01] => (item=jhoanluisaduvirifp25.lan: dbsrv)
+ok: [dns01] => (item=jhoanluisaduvirifp25.lan: infosrv)
+ok: [dns01] => (item=jhoanluisaduvirifp25.lan: websrv)
+ok: [dns01] => (item=planta00.jhoanluisaduvirifp25.lan: printer)
+ok: [dns01] => (item=planta00.jhoanluisaduvirifp25.lan: expo1)
+ok: [dns01] => (item=planta00.jhoanluisaduvirifp25.lan: expo2)
+ok: [dns01] => (item=planta00.jhoanluisaduvirifp25.lan: expo3)
+ok: [dns01] => (item=planta00.jhoanluisaduvirifp25.lan: expo4)
+skipping: [dns01] => (item=planta00.jhoanluisaduvirifp25.lan: gw) 
+ok: [dns01] => (item=planta01.jhoanluisaduvirifp25.lan: printer)
+skipping: [dns01] => (item=planta01.jhoanluisaduvirifp25.lan: gw) 
+ok: [dns01] => (item=planta02.jhoanluisaduvirifp25.lan: printer)
+skipping: [dns01] => (item=planta02.jhoanluisaduvirifp25.lan: gw) 
+ok: [dns01] => (item=planta03.jhoanluisaduvirifp25.lan: printer)
+skipping: [dns01] => (item=planta03.jhoanluisaduvirifp25.lan: gw) 
+skipping: [dns01] => (item=planta03.jhoanluisaduvirifp25.lan: gw-direccio) 
+
+TASK [bind_dns : Directori de les zones] ***************************************
+ok: [dns01]
+
+TASK [bind_dns : Fitxers de zona] **********************************************
+ok: [dns01] => (item=jhoanluisaduvirifp25.com)
+ok: [dns01] => (item=jhoanluisaduvirifp25.lan)
+changed: [dns01] => (item=planta00.jhoanluisaduvirifp25.lan)
+changed: [dns01] => (item=planta01.jhoanluisaduvirifp25.lan)
+changed: [dns01] => (item=planta02.jhoanluisaduvirifp25.lan)
+changed: [dns01] => (item=planta03.jhoanluisaduvirifp25.lan)
+
+TASK [bind_dns : Opcions globals (ACL, recursio, reenviador)] ******************
+changed: [dns01]
+
+TASK [bind_dns : Declaracio de les zones] **************************************
+changed: [dns01]
+
+TASK [bind_dns : BIND activat a l'arrencada i en marxa] ************************
+ok: [dns01]
+
+TASK [bind_dns : Aplicar la recarrega ara si hi ha canvis] *********************
+
+RUNNING HANDLER [bind_dns : Comprovar tota la configuracio de BIND] ************
+ok: [dns01]
+
+RUNNING HANDLER [bind_dns : Recarregar BIND] ***********************************
+changed: [dns01]
+
+TASK [bind_dns : Comprovar que BIND esta actiu] ********************************
+ok: [dns01]
+
+TASK [bind_dns : Treure el DNS temporal] ***************************************
+changed: [dns01]
+
+PLAY RECAP *********************************************************************
+dhcp01                     : ok=9    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+dns01                      : ok=14   changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+localhost                  : ok=4    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+mikrotik0                  : ok=6    changed=0    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0   
+mikrotik1                  : ok=3    changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+mikrotik2                  : ok=6    changed=0    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0   
+mikrotik3                  : ok=6    changed=0    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0   
+
+
+### 2a execucio: configure_dhcp_dns.yml (no ha de canviar res)
+
+PLAY [Kea DHCP] ****************************************************************
+
+TASK [kea_dhcp : Instal·lar python3 si no hi es] *******************************
+ok: [dhcp01]
+
+TASK [kea_dhcp : Instal·lar el servidor Kea DHCPv4] ****************************
+ok: [dhcp01]
+
+TASK [kea_dhcp : Llegir el pla d'adreçament] ***********************************
+ok: [dhcp01 -> localhost]
+
+TASK [kea_dhcp : Quedar-me amb les reserves dels equips de VirtualBox] *********
+ok: [dhcp01]
+
+TASK [kea_dhcp : Comprovar que cada servei de Terraform te MAC, xarxa i una sola IP dins la subxarxa i fora del pool] ***
+[WARNING]: Deprecation warnings can be disabled by setting `deprecation_warnings=False` in ansible.cfg.
+[DEPRECATION WARNING]: The `ansible.module_utils.common._collections_compat` module is deprecated. This feature will be removed from ansible-core version 2.24. Use `collections.abc` from the Python standard library instead.
+[DEPRECATION WARNING]: Importing 'to_text' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+[DEPRECATION WARNING]: Importing 'to_native' from 'ansible.module_utils._text' is deprecated. This feature will be removed from ansible-core version 2.24. Use ansible.module_utils.common.text.converters instead.
+ok: [dhcp01] => (item=dhcp01)
+ok: [dhcp01] => (item=dns01)
+
+TASK [kea_dhcp : Afegir les reserves dels serveis de Terraform] ****************
+ok: [dhcp01] => (item=dhcp01)
+ok: [dhcp01] => (item=dns01)
+
+TASK [kea_dhcp : Configuracio de Kea] ******************************************
+ok: [dhcp01]
+
+TASK [kea_dhcp : Kea activat a l'arrencada i en marxa] *************************
+ok: [dhcp01]
+
+TASK [kea_dhcp : Aplicar el reinici ara si la configuracio ha canviat] *********
+
+TASK [kea_dhcp : Comprovar que Kea esta actiu] *********************************
+ok: [dhcp01]
+
+PLAY [DHCP relay als routers] **************************************************
+
+TASK [dhcp_relay : Configurar cada relay del router] ***************************
+included: /home/jhoan/VirtualCorp/automation/ansible/roles/dhcp_relay/tasks/relay.yml for mikrotik0 => (item=vcorp-dmz)
+included: /home/jhoan/VirtualCorp/automation/ansible/roles/dhcp_relay/tasks/relay.yml for mikrotik0 => (item=vcorp-privada)
+included: /home/jhoan/VirtualCorp/automation/ansible/roles/dhcp_relay/tasks/relay.yml for mikrotik1 => (item=vcorp-planta00)
+included: /home/jhoan/VirtualCorp/automation/ansible/roles/dhcp_relay/tasks/relay.yml for mikrotik2 => (item=vcorp-planta01)
+included: /home/jhoan/VirtualCorp/automation/ansible/roles/dhcp_relay/tasks/relay.yml for mikrotik2 => (item=vcorp-planta02)
+included: /home/jhoan/VirtualCorp/automation/ansible/roles/dhcp_relay/tasks/relay.yml for mikrotik3 => (item=vcorp-planta03)
+included: /home/jhoan/VirtualCorp/automation/ansible/roles/dhcp_relay/tasks/relay.yml for mikrotik3 => (item=vcorp-direccio)
+
+TASK [dhcp_relay : vcorp-dmz: mirar si existeix] *******************************
+[WARNING]: ansible-pylibssh not installed, falling back to paramiko
+[DEPRECATION WARNING]: The paramiko connection plugin is deprecated. This feature will be removed from ansible-core version 2.21.
+ok: [mikrotik0]
+
+TASK [dhcp_relay : vcorp-dmz: crear-lo] ****************************************
+skipping: [mikrotik0]
+
+TASK [dhcp_relay : vcorp-dmz: llegir els valors actuals] ***********************
+ok: [mikrotik0]
+
+TASK [dhcp_relay : vcorp-dmz: corregir-lo si es diferent o esta desactivat] ****
+skipping: [mikrotik0]
+
+TASK [dhcp_relay : vcorp-privada: mirar si existeix] ***************************
+ok: [mikrotik0]
+
+TASK [dhcp_relay : vcorp-privada: crear-lo] ************************************
+skipping: [mikrotik0]
+
+TASK [dhcp_relay : vcorp-privada: llegir els valors actuals] *******************
+ok: [mikrotik0]
+
+TASK [dhcp_relay : vcorp-privada: corregir-lo si es diferent o esta desactivat] ***
+skipping: [mikrotik0]
+
+TASK [dhcp_relay : vcorp-planta00: mirar si existeix] **************************
+ok: [mikrotik1]
+
+TASK [dhcp_relay : vcorp-planta00: crear-lo] ***********************************
+skipping: [mikrotik1]
+
+TASK [dhcp_relay : vcorp-planta00: llegir els valors actuals] ******************
+ok: [mikrotik1]
+
+TASK [dhcp_relay : vcorp-planta00: corregir-lo si es diferent o esta desactivat] ***
+skipping: [mikrotik1]
+
+TASK [dhcp_relay : vcorp-planta01: mirar si existeix] **************************
+ok: [mikrotik2]
+
+TASK [dhcp_relay : vcorp-planta01: crear-lo] ***********************************
+skipping: [mikrotik2]
+
+TASK [dhcp_relay : vcorp-planta01: llegir els valors actuals] ******************
+ok: [mikrotik2]
+
+TASK [dhcp_relay : vcorp-planta01: corregir-lo si es diferent o esta desactivat] ***
+skipping: [mikrotik2]
+
+TASK [dhcp_relay : vcorp-planta02: mirar si existeix] **************************
+ok: [mikrotik2]
+
+TASK [dhcp_relay : vcorp-planta02: crear-lo] ***********************************
+skipping: [mikrotik2]
+
+TASK [dhcp_relay : vcorp-planta02: llegir els valors actuals] ******************
+ok: [mikrotik2]
+
+TASK [dhcp_relay : vcorp-planta02: corregir-lo si es diferent o esta desactivat] ***
+skipping: [mikrotik2]
+
+TASK [dhcp_relay : vcorp-planta03: mirar si existeix] **************************
+ok: [mikrotik3]
+
+TASK [dhcp_relay : vcorp-planta03: crear-lo] ***********************************
+skipping: [mikrotik3]
+
+TASK [dhcp_relay : vcorp-planta03: llegir els valors actuals] ******************
+ok: [mikrotik3]
+
+TASK [dhcp_relay : vcorp-planta03: corregir-lo si es diferent o esta desactivat] ***
+skipping: [mikrotik3]
+
+TASK [dhcp_relay : vcorp-direccio: mirar si existeix] **************************
+ok: [mikrotik3]
+
+TASK [dhcp_relay : vcorp-direccio: crear-lo] ***********************************
+skipping: [mikrotik3]
+
+TASK [dhcp_relay : vcorp-direccio: llegir els valors actuals] ******************
+ok: [mikrotik3]
+
+TASK [dhcp_relay : vcorp-direccio: corregir-lo si es diferent o esta desactivat] ***
+skipping: [mikrotik3]
+
+PLAY [Assegurar que dns01 te la IP de la reserva] ******************************
+
+TASK [Mirar si dns01 ja respon a la IP de la reserva] **************************
+ok: [localhost]
+
+TASK [Reiniciar dns01 perque demani la IP nova a Kea] **************************
+skipping: [localhost]
+
+TASK [Esperar dns01 a 10.2.0.137] **********************************************
+ok: [localhost]
+
+TASK [Llegir la clau ssh de dns01] *********************************************
+ok: [localhost]
+
+TASK [Guardar la clau ssh de dns01 a known_hosts] ******************************
+ok: [localhost]
+
+PLAY [BIND9 DNS] ***************************************************************
+
+TASK [bind_dns : DNS temporal per poder instal·lar si BIND encara no funciona] ***
+ok: [dns01]
+
+TASK [bind_dns : Instal·lar BIND9 i les eines (dig)] ***************************
+ok: [dns01]
+
+TASK [bind_dns : Llegir el pla d'adreçament] ***********************************
+ok: [dns01 -> localhost]
+
+TASK [bind_dns : Fer el diccionari nom -> IP] **********************************
+ok: [dns01]
+
+TASK [bind_dns : Comprovar que tots els equips de les zones son al pla d'adreçament] ***
+ok: [dns01] => (item=jhoanluisaduvirifp25.com: websrv)
+skipping: [dns01] => (item=jhoanluisaduvirifp25.com: www) 
+ok: [dns01] => (item=jhoanluisaduvirifp25.lan: pve01)
+ok: [dns01] => (item=jhoanluisaduvirifp25.lan: dhcp01)
+ok: [dns01] => (item=jhoanluisaduvirifp25.lan: dns01)
+ok: [dns01] => (item=jhoanluisaduvirifp25.lan: dbsrv)
+ok: [dns01] => (item=jhoanluisaduvirifp25.lan: infosrv)
+ok: [dns01] => (item=jhoanluisaduvirifp25.lan: websrv)
+ok: [dns01] => (item=planta00.jhoanluisaduvirifp25.lan: printer)
+ok: [dns01] => (item=planta00.jhoanluisaduvirifp25.lan: expo1)
+ok: [dns01] => (item=planta00.jhoanluisaduvirifp25.lan: expo2)
+ok: [dns01] => (item=planta00.jhoanluisaduvirifp25.lan: expo3)
+ok: [dns01] => (item=planta00.jhoanluisaduvirifp25.lan: expo4)
+skipping: [dns01] => (item=planta00.jhoanluisaduvirifp25.lan: gw) 
+ok: [dns01] => (item=planta01.jhoanluisaduvirifp25.lan: printer)
+skipping: [dns01] => (item=planta01.jhoanluisaduvirifp25.lan: gw) 
+ok: [dns01] => (item=planta02.jhoanluisaduvirifp25.lan: printer)
+skipping: [dns01] => (item=planta02.jhoanluisaduvirifp25.lan: gw) 
+ok: [dns01] => (item=planta03.jhoanluisaduvirifp25.lan: printer)
+skipping: [dns01] => (item=planta03.jhoanluisaduvirifp25.lan: gw) 
+skipping: [dns01] => (item=planta03.jhoanluisaduvirifp25.lan: gw-direccio) 
+
+TASK [bind_dns : Directori de les zones] ***************************************
+ok: [dns01]
+
+TASK [bind_dns : Fitxers de zona] **********************************************
+ok: [dns01] => (item=jhoanluisaduvirifp25.com)
+ok: [dns01] => (item=jhoanluisaduvirifp25.lan)
+ok: [dns01] => (item=planta00.jhoanluisaduvirifp25.lan)
+ok: [dns01] => (item=planta01.jhoanluisaduvirifp25.lan)
+ok: [dns01] => (item=planta02.jhoanluisaduvirifp25.lan)
+ok: [dns01] => (item=planta03.jhoanluisaduvirifp25.lan)
+
+TASK [bind_dns : Opcions globals (ACL, recursio, reenviador)] ******************
+ok: [dns01]
+
+TASK [bind_dns : Declaracio de les zones] **************************************
+ok: [dns01]
+
+TASK [bind_dns : BIND activat a l'arrencada i en marxa] ************************
+ok: [dns01]
+
+TASK [bind_dns : Aplicar la recarrega ara si hi ha canvis] *********************
+
+TASK [bind_dns : Comprovar que BIND esta actiu] ********************************
+ok: [dns01]
+
+TASK [bind_dns : Treure el DNS temporal] ***************************************
+ok: [dns01]
+
+PLAY RECAP *********************************************************************
+dhcp01                     : ok=9    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+dns01                      : ok=12   changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+localhost                  : ok=4    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+mikrotik0                  : ok=6    changed=0    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0   
+mikrotik1                  : ok=3    changed=0    unreachable=0    failed=0    skipped=2    rescued=0    ignored=0   
+mikrotik2                  : ok=6    changed=0    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0   
+mikrotik3                  : ok=6    changed=0    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0   
+

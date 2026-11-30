@@ -1,0 +1,46 @@
+# Zones DNS de la delegacio. "equip" = nom del pla d'adreçament (configs/address-plan.tsv),
+# d'alla surt la IP, la mateixa que dona la reserva de Kea. "ip" nomes per als routers.
+bind_zones:
+  # zona de la DMZ
+  - nom: "{{ vcorp_domini }}.com"
+    registres:
+      - { nom: websrv, equip: websrv }
+      - { nom: www, cname: websrv }
+
+  # zona interna: servidors de VirtualCorp
+  - nom: "{{ vcorp_domini }}.lan"
+    registres:
+      - { nom: pve01, equip: pve01 }
+      - { nom: dhcp01, equip: dhcp01 }
+      - { nom: dns01, equip: dns01 }
+      - { nom: dbsrv, equip: dbsrv }
+      - { nom: infosrv, equip: infosrv }
+      - { nom: websrv, equip: websrv }
+    subzones: [planta00, planta01, planta02, planta03]
+
+  # una subzona per planta: la impressora es "printer" i el router "gw"
+  - nom: "planta00.{{ vcorp_domini }}.lan"
+    registres:
+      - { nom: printer, equip: printer0 }
+      - { nom: expo1, equip: expo1 }
+      - { nom: expo2, equip: expo2 }
+      - { nom: expo3, equip: expo3 }
+      - { nom: expo4, equip: expo4 }
+      - { nom: gw, ip: 10.2.0.1 }
+
+  - nom: "planta01.{{ vcorp_domini }}.lan"
+    registres:
+      - { nom: printer, equip: printer1 }
+      - { nom: gw, ip: 10.2.1.1 }
+
+  - nom: "planta02.{{ vcorp_domini }}.lan"
+    registres:
+      - { nom: printer, equip: printer2 }
+      - { nom: gw, ip: 10.2.2.1 }
+
+  # direccio es part de la planta 3: el seu router es "gw-direccio"
+  - nom: "planta03.{{ vcorp_domini }}.lan"
+    registres:
+      - { nom: printer, equip: printer3 }
+      - { nom: gw, ip: 10.2.3.1 }
+      - { nom: gw-direccio, ip: 10.2.3.129 }

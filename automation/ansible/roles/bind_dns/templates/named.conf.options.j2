@@ -1,0 +1,34 @@
+// {{ ansible_managed }}
+// Opcions globals de BIND9 a dns01 (delegacio 02)
+
+// xarxes de VirtualCorp (les 7 LAN, la VPN i el mateix servidor)
+acl vcorp {
+{% for xarxa in bind_clients %}
+    {{ xarxa }};
+{% endfor %}
+};
+
+options {
+    directory "/var/cache/bind";
+
+    listen-on port 53 { any; };
+    listen-on-v6 { none; };
+
+    // nomes contesta a VirtualCorp
+    allow-query { vcorp; };
+
+    // recursio (noms d'internet) nomes per a VirtualCorp, reenviant a {{ bind_forwarder }}
+    recursion yes;
+    allow-recursion { vcorp; };
+    allow-query-cache { vcorp; };
+    forwarders { {{ bind_forwarder }}; };
+    forward only;
+
+    // no hi ha DNS secundari: cap transferencia de zona
+    allow-transfer { none; };
+
+    dnssec-validation auto;
+
+    // no dir la versio de BIND
+    version "no disponible";
+};

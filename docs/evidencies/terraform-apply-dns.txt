@@ -1,0 +1,21 @@
+proxmox_virtual_environment_container.dns01: Creating...
+proxmox_virtual_environment_container.dns01: Still creating... [00m10s elapsed]
+proxmox_virtual_environment_container.dns01: Still creating... [00m20s elapsed]
+proxmox_virtual_environment_container.dns01: Still creating... [03m32s elapsed]
+proxmox_virtual_environment_container.dns01: Still creating... [03m42s elapsed]
+proxmox_virtual_environment_container.dns01: Creation complete after 3m46s [id=202]
+local_file.ansible_inventory: Creating...
+local_file.ansible_inventory: Creation complete after 0s [id=0755406cd689960ec5bb538dda7dcc5984ec4ebb]
+
+Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+dhcp01 = {
+  "address" = "10.2.0.136/26"
+  "id" = 201
+}
+dns01 = {
+  "id" = 202
+  "mac_address" = "02:00:00:00:00:89"
+}

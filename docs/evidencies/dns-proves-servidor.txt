@@ -1,0 +1,75 @@
+Proves DNS al servidor (delegacio 02) - 2026-11-30 19:43
+
+===== BIND a dns01 =====
+BIND 9.20.30-1~deb13u1-Debian (Stable Release) <id:>
+actiu: active  a l arrencada: enabled
+UNCONN 0      0         10.2.0.137:53        0.0.0.0:*   
+LISTEN 0      10        10.2.0.137:53        0.0.0.0:*   
+-- named-checkconf -z:
+zone jhoanluisaduvirifp25.com/IN: loaded serial 2026120101
+zone jhoanluisaduvirifp25.lan/IN: loaded serial 2026120101
+zone planta00.jhoanluisaduvirifp25.lan/IN: loaded serial 2026120101
+zone planta01.jhoanluisaduvirifp25.lan/IN: loaded serial 2026120101
+zone planta02.jhoanluisaduvirifp25.lan/IN: loaded serial 2026120101
+zone planta03.jhoanluisaduvirifp25.lan/IN: loaded serial 2026120101
+-- permisos:
+-rw-r----- 1 root bind  831 Nov 30 18:38 /etc/bind/named.conf.local
+-rw-r----- 1 root bind  855 Nov 30 18:38 /etc/bind/named.conf.options
+
+/etc/bind/zones/:
+-rw-r----- 1 root bind  454 Nov 30 18:36 db.jhoanluisaduvirifp25.com
+-rw-r----- 1 root bind 1235 Nov 30 18:36 db.jhoanluisaduvirifp25.lan
+-rw-r----- 1 root bind  583 Nov 30 18:37 db.planta00.jhoanluisaduvirifp25.lan
+-rw-r----- 1 root bind  487 Nov 30 18:38 db.planta01.jhoanluisaduvirifp25.lan
+-rw-r----- 1 root bind  487 Nov 30 18:38 db.planta02.jhoanluisaduvirifp25.lan
+-rw-r----- 1 root bind  518 Nov 30 18:38 db.planta03.jhoanluisaduvirifp25.lan
+-- errors al log: 0 (vegeu el final)
+-- resolv.conf de dns01:
+nameserver 10.2.0.137
+-- IP de dns01: eth0@if6         UP             10.2.0.137/26 
+
+===== Reserves de Kea dels serveis de Terraform =====
+          { "hostname": "dhcp01", "hw-address": "bc:24:11:4a:f8:a9", "ip-address": "10.2.0.136" },
+          { "hostname": "dns01", "hw-address": "02:00:00:00:00:89", "ip-address": "10.2.0.137" }
+-- lease de dns01:
+10.2.0.137,02:00:00:00:00:89,2,dns01
+
+===== Recursio des d'una xarxa NO autoritzada (mikrotik1, surt amb 10.2.0.226) =====
+example.com: ERROR, el DNS no respon (REFUSED)
+websrv.jhoanluisaduvirifp25.com: ERROR, el DNS no respon (REFUSED)
+
+===== Reenviador: transit de dns01 cap a 8.8.8.8 en demanar un domini extern =====
+
+wikipedia.org.		45	IN	A	185.15.58.224
+19:40:24.434772 IP 10.2.0.137.45313 > 8.8.8.8.53: 57312+% [1au] A? debian.org. (51)
+19:40:24.455239 IP 8.8.8.8.53 > 10.2.0.137.45313: 57312$ 6/0/1 A 151.101.130.132, A 151.101.2.132, A 151.101.66.132, A 151.101.194.132, RRSIG, RRSIG (443)
+
+===== Log de BIND: consultes rebutjades de 10.2.0.226 (fora de l'ACL vcorp) =====
+ dns01 named[718]: client @0x773ee910a000 10.2.0.226#52433 (websrv.jhoanluisaduvirifp25.com): query 'websrv.jhoanluisaduvirifp25.com/A/IN' denied
+ dns01 named[718]: client @0x773ee910bc00 10.2.0.226#53175 (websrv.jhoanluisaduvirifp25.com): query 'websrv.jhoanluisaduvirifp25.com/A/IN' denied
+(l'unica linia amb "error" del log es la de les opcions de compilacio de BIND, no es un error)
+
+===== Renovacio del lease de dns01 (dhclient -r i tornar a demanar) =====
+Error: ipv4: Address already assigned.
+eth0@if6         UP             10.2.0.137/26 
+
+===== Reinici de dhcp01 i dns01 (pct reboot) =====
+201        running                 dhcp01              
+202        running                 dns01               
+dhcp01 despres del reinici:
+  uptime: up 0 minutes  kea: active
+  DHCPSRV_CFGMGR_ADD_IFACE listening on interface eth0
+  DHCPSRV_OPEN_SOCKET_FAIL failed to open socket: the interface eth0 is down
+  socket UDP 67: 1
+dns01 despres del reinici:
+  uptime: up 0 minutes  named: active  IP: 10.2.0.137 
+  dig dns01.jhoanluisaduvirifp25.lan -> 10.2.0.137
+  dig printer.planta02.jhoanluisaduvirifp25.lan -> 10.2.2.65
+  dig example.com -> 172.66.147.243
+
+===== Log de Kea per a la MAC de dns01 (02:00:00:00:00:89) =====
+(l'avis 'Address already assigned' de dhclient -r vol dir que la IP no es va treure; la prova bona es el reinici: dns01 arrenca sense IP i la demana de nou)
+Nov 30 18:45:17	lease 10.2.0.137
+Nov 30 18:45:17	lease 10.2.0.137
+Nov 30 18:45:38	lease 10.2.0.137
+Nov 30 18:45:38	lease 10.2.0.137

@@ -1,0 +1,8 @@
+proxmox_virtual_environment_container.dns01: Refreshing state... [id=202]
+proxmox_virtual_environment_container.dhcp01: Refreshing state... [id=201]
+local_file.ansible_inventory: Refreshing state... [id=0755406cd689960ec5bb538dda7dcc5984ec4ebb]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
