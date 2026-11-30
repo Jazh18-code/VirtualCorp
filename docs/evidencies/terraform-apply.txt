@@ -1,0 +1,13 @@
+proxmox_virtual_environment_container.dhcp01: Creating...
+proxmox_virtual_environment_container.dhcp01: Still creating... [00m10s elapsed]
+proxmox_virtual_environment_container.dhcp01: Still creating... [00m20s elapsed]
+proxmox_virtual_environment_container.dhcp01: Creation complete after 20s [id=201]
+
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+dhcp01 = {
+  "address" = "10.2.0.136/26"
+  "id" = 201
+}

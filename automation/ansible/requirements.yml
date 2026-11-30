@@ -1,0 +1,10 @@
+---
+# Col·leccions que fan servir els playbooks
+# (amb el paquet ansible d'Ubuntu ja hi son; ansible-galaxy collection list)
+collections:
+  - name: ansible.netcommon
+    version: ">=8.0.0"
+  - name: community.routeros
+    version: ">=3.0.0"
+  - name: community.general
+    version: ">=10.0.0"

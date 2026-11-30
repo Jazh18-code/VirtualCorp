@@ -1,0 +1,8 @@
+---
+# DHCP relay a les interficies dels routers que tenen clients (llista dhcp_relays a host_vars)
+- name: Configurar cada relay del router
+  ansible.builtin.include_tasks: relay.yml
+  loop: "{{ dhcp_relays | default([]) }}"
+  loop_control:
+    loop_var: relay
+    label: "{{ relay.name }}"

@@ -1,0 +1,15 @@
+---
+# Serveis de xarxa: Kea DHCP a dhcp01 i DHCP relay als routers
+# (dhcp01 el crea abans Terraform: infrastructure/terraform/proxmox)
+
+- name: Kea DHCP
+  hosts: dhcp
+  gather_facts: false
+  roles:
+    - kea_dhcp
+
+- name: DHCP relay als routers
+  hosts: routeros
+  gather_facts: false
+  roles:
+    - dhcp_relay

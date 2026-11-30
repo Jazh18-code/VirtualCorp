@@ -1,0 +1,121 @@
+Proves DHCP (delegacio 02) - 2026-11-30 19:10
+
+===== Kea a dhcp01 =====
+2.6.3 (tarball)
+active
+enabled
+UNCONN 0      0         10.2.0.136:67        0.0.0.0:*    users:(("kea-dhcp4",pid=724,fd=11))
+-- errors al log:
+0
+Nov 30 18:09:00 dhcp01 kea-dhcp4[598]: INFO  DHCP4_CONFIG_COMPLETE DHCPv4 server has completed configuration: added IPv4 subnets: 1; DDNS: disabled
+Nov 30 18:09:09 dhcp01 kea-dhcp4[724]: 2026-11-30 18:09:09.781 INFO  [kea-dhcp4.dhcpsrv/724.132487282112448] DHCPSRV_CFGMGR_NEW_SUBNET4 a new subnet has been ad
+Nov 30 18:09:09 dhcp01 kea-dhcp4[724]: 2026-11-30 18:09:09.781 INFO  [kea-dhcp4.dhcpsrv/724.132487282112448] DHCPSRV_CFGMGR_NEW_SUBNET4 a new subnet has been ad
+Nov 30 18:09:09 dhcp01 kea-dhcp4[724]: 2026-11-30 18:09:09.781 INFO  [kea-dhcp4.dhcpsrv/724.132487282112448] DHCPSRV_CFGMGR_NEW_SUBNET4 a new subnet has been ad
+Nov 30 18:09:09 dhcp01 kea-dhcp4[724]: 2026-11-30 18:09:09.781 INFO  [kea-dhcp4.dhcpsrv/724.132487282112448] DHCPSRV_CFGMGR_NEW_SUBNET4 a new subnet has been ad
+Nov 30 18:09:09 dhcp01 kea-dhcp4[724]: 2026-11-30 18:09:09.781 INFO  [kea-dhcp4.dhcpsrv/724.132487282112448] DHCPSRV_CFGMGR_NEW_SUBNET4 a new subnet has been ad
+Nov 30 18:09:09 dhcp01 kea-dhcp4[724]: 2026-11-30 18:09:09.781 INFO  [kea-dhcp4.dhcpsrv/724.132487282112448] DHCPSRV_CFGMGR_NEW_SUBNET4 a new subnet has been ad
+Nov 30 18:09:09 dhcp01 kea-dhcp4[724]: 2026-11-30 18:09:09.781 INFO  [kea-dhcp4.dhcpsrv/724.132487282112448] DHCPSRV_CFGMGR_NEW_SUBNET4 a new subnet has been ad
+Nov 30 18:09:09 dhcp01 kea-dhcp4[724]: 2026-11-30 18:09:09.782 INFO  [kea-dhcp4.dhcpsrv/724.132487282112448] DHCPSRV_CFGMGR_ADD_IFACE listening on interface eth
+Nov 30 18:09:09 dhcp01 kea-dhcp4[724]: 2026-11-30 18:09:09.783 INFO  [kea-dhcp4.dhcp4/724.132487282112448] DHCP4_CONFIG_COMPLETE DHCPv4 server has completed con
+
+===== Relays dels routers =====
+-- mikrotik0
+ 0   name="vcorp-dmz" interface=ether3 dhcp-server-vrf=main 
+     dhcp-server=10.2.0.136 delay-threshold=none local-address=10.2.0.193 
+     add-relay-info=no local-address-as-src-ip=no 
+ 1   name="vcorp-privada" interface=ether4 dhcp-server-vrf=main 
+     dhcp-server=10.2.0.136 delay-threshold=none local-address=10.2.0.129 
+     add-relay-info=no local-address-as-src-ip=no 
+-- mikrotik1
+ 0   name="vcorp-planta00" interface=ether4 dhcp-server-vrf=main 
+     dhcp-server=10.2.0.136 delay-threshold=none local-address=10.2.0.1 
+     add-relay-info=no local-address-as-src-ip=no 
+-- mikrotik2
+ 0   name="vcorp-planta01" interface=ether4 dhcp-server-vrf=main 
+     dhcp-server=10.2.0.136 delay-threshold=none local-address=10.2.1.1 
+     add-relay-info=no local-address-as-src-ip=no 
+ 1   name="vcorp-planta02" interface=ether5 dhcp-server-vrf=main 
+     dhcp-server=10.2.0.136 delay-threshold=none local-address=10.2.2.1 
+     add-relay-info=no local-address-as-src-ip=no 
+-- mikrotik3
+ 0   name="vcorp-planta03" interface=ether3 dhcp-server-vrf=main 
+     dhcp-server=10.2.0.136 delay-threshold=none local-address=10.2.3.1 
+     add-relay-info=no local-address-as-src-ip=no 
+ 1   name="vcorp-direccio" interface=ether4 dhcp-server-vrf=main 
+     dhcp-server=10.2.0.136 delay-threshold=none local-address=10.2.3.129 
+     add-relay-info=no local-address-as-src-ip=no 
+
+===== Un client per LAN - 2026-11-30 19:11 =====
+
+--- websrv (MAC 08:00:27:9b:64:1b, IP del pla: 10.2.0.197)
+lease a Kea: 10.2.0.197,08:00:27:9b:64:1b,1,websrv
+hostname: websrv
+enp0s3           UP             10.2.0.197/27 
+default via 10.2.0.193 dev enp0s3 proto dhcp src 10.2.0.197 metric 1002 
+nameserver 10.2.0.137
+domain virtualcorp.local
+
+--- dbsrv (MAC 08:00:27:12:0e:dc, IP del pla: 10.2.0.134)
+lease a Kea: 10.2.0.134,08:00:27:12:0e:dc,2,dbsrv
+hostname: dbsrv
+enp0s3           UP             10.2.0.134/26 
+default via 10.2.0.129 dev enp0s3 proto dhcp src 10.2.0.134 metric 1002 
+nameserver 10.2.0.137
+domain virtualcorp.local
+
+--- expo1 (MAC 08:00:27:fc:bb:ec, IP del pla: 10.2.0.33)
+lease a Kea: 10.2.0.33,08:00:27:fc:bb:ec,3,expo1
+hostname: expo1
+enp0s3           UP             10.2.0.33/25 
+default via 10.2.0.1 dev enp0s3 proto dhcp src 10.2.0.33 metric 1002 
+nameserver 10.2.0.137
+domain virtualcorp.local
+
+--- conserge1 (MAC 08:00:27:ba:37:7e, IP del pla: -)
+lease a Kea: 10.2.0.100,08:00:27:ba:37:7e,3,conserge1
+hostname: conserge1
+enp0s3           UP             10.2.0.100/25 
+default via 10.2.0.1 dev enp0s3 proto dhcp src 10.2.0.100 metric 1002 
+nameserver 10.2.0.137
+domain virtualcorp.local
+
+--- pc-pl1 (MAC 08:00:27:09:2e:4f, IP del pla: -)
+lease a Kea: 10.2.1.100,08:00:27:09:2e:4f,4,pc-pl1
+hostname: pc-pl1
+enp0s3           UP             10.2.1.100/24 
+default via 10.2.1.1 dev enp0s3 proto dhcp src 10.2.1.100 metric 1002 
+nameserver 10.2.0.137
+domain virtualcorp.local
+
+--- pc-pl2 (MAC 08:00:27:a5:c9:31, IP del pla: -)
+lease a Kea: 10.2.2.100,08:00:27:a5:c9:31,5,pc-pl2
+hostname: pc-pl2
+enp0s3           UP             10.2.2.100/24 
+default via 10.2.2.1 dev enp0s3 proto dhcp src 10.2.2.100 metric 1002 
+nameserver 10.2.0.137
+domain virtualcorp.local
+
+--- pc-pl3 (MAC 08:00:27:a5:07:78, IP del pla: -)
+lease a Kea: 10.2.3.100,08:00:27:a5:07:78,6,pc-pl3
+hostname: pc-pl3
+enp0s3           UP             10.2.3.100/25 
+default via 10.2.3.1 dev enp0s3 proto dhcp src 10.2.3.100 metric 1002 
+nameserver 10.2.0.137
+domain virtualcorp.local
+
+--- pc-direccio (MAC 08:00:27:ad:17:14, IP del pla: -)
+lease a Kea: 10.2.3.140,08:00:27:ad:17:14,7,pc-direccio
+hostname: pc-direccio
+enp0s3           UP             10.2.3.140/25 
+default via 10.2.3.129 dev enp0s3 proto dhcp src 10.2.3.140 metric 1002 
+nameserver 10.2.0.137
+domain virtualcorp.local
+
+===== Reserva de printer1 (MAC 08:00:27:46:8e:31, IP del pla 10.2.1.65) =====
+1. primera arrencada: enp0s3           UP             10.2.1.65/24 
+2. despres de deixar i tornar a demanar el lease (ifdown/ifup): enp0s3           UP             10.2.1.65/24 
+3. despres de reiniciar la maquina: enp0s3           UP             10.2.1.65/24 
+log de Kea per a aquesta MAC:
+      3 DHCP4_LEASE_ALLOC	lease 10.2.1.65
+      2 DHCP4_LEASE_OFFER	lease 10.2.1.65
+      1 DHCP4_RELEASE	DHCP4_RELEASE

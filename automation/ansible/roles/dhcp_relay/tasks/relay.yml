@@ -1,0 +1,31 @@
+---
+# Un relay: si no existeix es crea, si es diferent o esta desactivat es corregeix, si esta be no es toca
+
+- name: "{{ relay.name }}: mirar si existeix"
+  community.routeros.command:
+    commands:
+      - /ip dhcp-relay print count-only where name="{{ relay.name }}"
+  register: relay_existeix
+  changed_when: false
+
+- name: "{{ relay.name }}: crear-lo"
+  community.routeros.command:
+    commands:
+      - /ip dhcp-relay add name="{{ relay.name }}" interface={{ relay.interface }} dhcp-server={{ dhcp_relay_server }} local-address={{ relay.local_address }} disabled=no
+  when: relay_existeix.stdout[0] | int == 0
+  changed_when: true
+
+# llegeixo com esta ara: interficie,servidor,adreça local,desactivat
+- name: "{{ relay.name }}: llegir els valors actuals"
+  community.routeros.command:
+    commands:
+      - ':local r [/ip dhcp-relay find name="{{ relay.name }}"]; :put ([/ip dhcp-relay get $r interface] . "," . [:tostr [/ip dhcp-relay get $r dhcp-server]] . "," . [/ip dhcp-relay get $r local-address] . "," . [/ip dhcp-relay get $r disabled])'
+  register: relay_actual
+  changed_when: false
+
+- name: "{{ relay.name }}: corregir-lo si es diferent o esta desactivat"
+  community.routeros.command:
+    commands:
+      - /ip dhcp-relay set [find name="{{ relay.name }}"] interface={{ relay.interface }} dhcp-server={{ dhcp_relay_server }} local-address={{ relay.local_address }} disabled=no
+  when: relay_actual.stdout[0] | trim != relay.interface + ',' + dhcp_relay_server + ',' + relay.local_address + ',false'
+  changed_when: true

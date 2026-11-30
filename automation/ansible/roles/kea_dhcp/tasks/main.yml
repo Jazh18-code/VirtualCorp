@@ -1,0 +1,53 @@
+---
+# Kea DHCPv4 a dhcp01 (Debian 13)
+
+# la plantilla LXC no porta python3 i Ansible el necessita
+- name: Instal·lar python3 si no hi es
+  ansible.builtin.raw: test -e /usr/bin/python3 || (apt-get update && apt-get install -y python3 && echo INSTALLAT)
+  register: kea_python
+  changed_when: "'INSTALLAT' in kea_python.stdout"
+
+- name: Instal·lar el servidor Kea DHCPv4
+  ansible.builtin.apt:
+    name: kea-dhcp4-server
+    state: present
+    update_cache: true
+    cache_valid_time: 86400
+
+# reserves: llegeixo el pla d'adreçament al meu PC i em quedo amb les de tipus "reserva"
+- name: Llegir el pla d'adreçament
+  community.general.read_csv:
+    path: "{{ kea_address_plan }}"
+    delimiter: "\t"
+  register: kea_pla
+  delegate_to: localhost
+
+- name: Quedar-me amb les reserves
+  ansible.builtin.set_fact:
+    kea_reserves: "{{ kea_pla.list | selectattr('tipus', 'equalto', 'reserva') | list }}"
+
+# el fitxer nomes es copia si "kea-dhcp4 -t" diu que es correcte
+- name: Configuracio de Kea
+  ansible.builtin.template:
+    src: kea-dhcp4.conf.j2
+    dest: /etc/kea/kea-dhcp4.conf
+    owner: root
+    group: _kea
+    mode: "0640"
+    validate: kea-dhcp4 -t %s
+  notify: Reiniciar Kea
+
+- name: Kea activat a l'arrencada i en marxa
+  ansible.builtin.service:
+    name: kea-dhcp4-server
+    enabled: true
+    state: started
+
+- name: Aplicar el reinici ara si la configuracio ha canviat
+  ansible.builtin.meta: flush_handlers
+
+- name: Comprovar que Kea esta actiu
+  ansible.builtin.command: systemctl is-active kea-dhcp4-server
+  register: kea_estat
+  changed_when: false
+  failed_when: kea_estat.stdout != "active"

@@ -1,0 +1,2 @@
+# Servidor DHCP al qual els routers envien les peticions (dhcp01)
+dhcp_relay_server: 10.2.0.136

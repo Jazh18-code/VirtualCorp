@@ -73,10 +73,12 @@ fi
 rm -f "$PVE_ISO"
 
 # 4. La VM: virtualitzacio anidada activada i nomes xarxa interna "privada"
+#    promisc allow-all: els contenidors de Proxmox tenen MAC propia i VirtualBox si no les descarta
 "$VBOXMANAGE_BIN" createvm --name "$NOM" --ostype Debian_64 --register --groups "$VM_EQUIPMENT_GROUP"
 "$VBOXMANAGE_BIN" modifyvm "$NOM" --memory "$RAM" --cpus "$CPUS" \
     --nested-hw-virt on \
     --nic1 intnet --intnet1 privada --cableconnected1 on \
+    --nic-promisc1 allow-all \
     --graphicscontroller vmsvga --vram 16 --audio-enabled off \
     --boot1 disk --boot2 dvd
 

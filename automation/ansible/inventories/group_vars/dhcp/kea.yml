@@ -1,0 +1,45 @@
+# Configuracio de Kea DHCP (dhcp01). Les reserves surten de configs/address-plan.tsv
+kea_interface: eth0
+kea_dns_server: 10.2.0.137     # dns01, es desplegara a la propera activitat
+kea_domain: virtualcorp.local
+kea_valid_lifetime: 3600
+kea_address_plan: "{{ inventory_dir }}/../../../configs/address-plan.tsv"
+
+# Una subxarxa per LAN amb clients. Els pools no toquen les IPs reservades ni les fixes.
+# No hi ha els enllaços entre routers ni el tunel VPN (no tenen clients).
+kea_subnets:
+  - id: 1
+    xarxa: dmz
+    subnet: 10.2.0.192/27
+    gateway: 10.2.0.193
+    pool: 10.2.0.210 - 10.2.0.222
+  - id: 2
+    xarxa: privada
+    subnet: 10.2.0.128/26
+    gateway: 10.2.0.129
+    pool: 10.2.0.160 - 10.2.0.190
+  - id: 3
+    xarxa: pl0
+    subnet: 10.2.0.0/25
+    gateway: 10.2.0.1
+    pool: 10.2.0.100 - 10.2.0.126
+  - id: 4
+    xarxa: pl1
+    subnet: 10.2.1.0/24
+    gateway: 10.2.1.1
+    pool: 10.2.1.100 - 10.2.1.250
+  - id: 5
+    xarxa: pl2
+    subnet: 10.2.2.0/24
+    gateway: 10.2.2.1
+    pool: 10.2.2.100 - 10.2.2.250
+  - id: 6
+    xarxa: pl3
+    subnet: 10.2.3.0/25
+    gateway: 10.2.3.1
+    pool: 10.2.3.100 - 10.2.3.126
+  - id: 7
+    xarxa: pl3_direccio
+    subnet: 10.2.3.128/25
+    gateway: 10.2.3.129
+    pool: 10.2.3.140 - 10.2.3.254

@@ -10,14 +10,29 @@ all:
             - mikrotik1
             - mikrotik2
             - mikrotik3
-    routers:
+    routeros:
+      vars:
+        ansible_connection: ansible.netcommon.network_cli
+        ansible_network_os: community.routeros.routeros
+        # +cet1024w: sense colors ni deteccio de terminal i 1024 columnes (guia de community.routeros)
+        ansible_user: sysadmin+cet1024w
+        # cami a la clau privada de cada usuari (la clau no es guarda al repositori)
+        ansible_ssh_private_key_file: "{{ lookup('env', 'HOME') }}/.ssh/vcorp_sysadmin"
       hosts:
+        # mikrotik0 pel port 2200 de VirtualBox; els altres per la VPN WireGuard
         mikrotik0:
-          ansible_connection: ansible.netcommon.network_cli
-          ansible_network_os: community.routeros.routeros
           ansible_host: 127.0.0.1
           ansible_port: 2200
-          # +cet1024w: sense colors ni deteccio de terminal i 1024 columnes (guia de community.routeros)
-          ansible_user: sysadmin+cet1024w
-          # camí a la clau privada de cada usuari (la clau no es guarda al repositori)
+        mikrotik1:
+          ansible_host: 10.2.0.226
+        mikrotik2:
+          ansible_host: 10.2.0.230
+        mikrotik3:
+          ansible_host: 10.2.0.234
+    dhcp:
+      hosts:
+        # contenidor LXC creat amb Terraform a pve01 (s'hi arriba per la VPN)
+        dhcp01:
+          ansible_host: 10.2.0.136
+          ansible_user: root
           ansible_ssh_private_key_file: "{{ lookup('env', 'HOME') }}/.ssh/vcorp_sysadmin"

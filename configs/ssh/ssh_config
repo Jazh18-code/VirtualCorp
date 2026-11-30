@@ -37,3 +37,18 @@ Host pve01
     StrictHostKeyChecking no
     UserKnownHostsFile /dev/null
     LogLevel ERROR
+
+# dhcp01 (Kea): contenidor de pve01, s'hi arriba per la VPN
+Host dhcp01
+    HostName 10.2.0.136
+    User root
+    IdentityFile ~/.ssh/vcorp_sysadmin
+
+# Equips de les LAN per IP (proves): salto per dhcp01, que arriba a totes les xarxes
+Host 10.2.*
+    User sysadmin
+    IdentityFile ~/.ssh/vcorp_sysadmin
+    ProxyJump dhcp01
+    StrictHostKeyChecking no
+    UserKnownHostsFile /dev/null
+    LogLevel ERROR
